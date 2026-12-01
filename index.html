@@ -66,18 +66,22 @@
       color: #050505;
     }
 
-    /* حركة الشريط العلوي */
-    @keyframes topTicker {
+    /* شريط علوي متصل ورا بعضه بدون وقفة أو رجوع */
+    @keyframes seamlessMarquee {
       0% { transform: translateX(0%); }
       100% { transform: translateX(-50%); }
     }
-    .ticker-track {
-      display: flex;
-      width: max-content;
-      animation: topTicker 18s linear infinite;
+    .seamless-ticker-wrap {
+      overflow: hidden;
+      width: 100%;
+      direction: ltr;
     }
-    .ticker-track:hover {
-      animation-play-state: paused;
+    .seamless-ticker-track {
+      display: flex;
+      flex-wrap: nowrap;
+      width: max-content;
+      animation: seamlessMarquee 22s linear infinite;
+      will-change: transform;
     }
 
     /* حركة النقطة الذهبية -> أحمر -> تطفي وتنور */
@@ -109,13 +113,21 @@
 </head>
 <body class="bg-charcoal-950 text-zinc-100 antialiased">
 
-  <!-- Top Moving Bar -->
-  <div class="bg-charcoal-900 border-b border-gold-500/20 text-[11px] tracking-widest uppercase py-2 overflow-hidden text-gold-400">
-    <div class="ticker-track">
-      <span class="px-6 whitespace-nowrap">🇪🇬 SHIPPING ALL OVER EGYPT • DELIVERY WITHIN 1–3 DAYS</span>
-      <span class="px-6 whitespace-nowrap">🇪🇬 SHIPPING ALL OVER EGYPT • DELIVERY WITHIN 1–3 DAYS</span>
-      <span class="px-6 whitespace-nowrap">🇪🇬 SHIPPING ALL OVER EGYPT • DELIVERY WITHIN 1–3 DAYS</span>
-      <span class="px-6 whitespace-nowrap">🇪🇬 SHIPPING ALL OVER EGYPT • DELIVERY WITHIN 1–3 DAYS</span>
+  <!-- Top Seamless Moving Bar -->
+  <div class="bg-charcoal-900 border-b border-gold-500/20 text-[11px] tracking-widest uppercase py-2 text-gold-400 seamless-ticker-wrap">
+    <div class="seamless-ticker-track">
+      <div class="flex items-center shrink-0">
+        <span class="px-5 whitespace-nowrap">🇪🇬 SHIPPING ALL OVER EGYPT • DELIVERY WITHIN 1–3 DAYS</span>
+        <span class="px-5 whitespace-nowrap">✦ ALASLI LUXURY GIFTING</span>
+        <span class="px-5 whitespace-nowrap">🇪🇬 SHIPPING ALL OVER EGYPT • DELIVERY WITHIN 1–3 DAYS</span>
+        <span class="px-5 whitespace-nowrap">✦ ALASLI LUXURY GIFTING</span>
+      </div>
+      <div class="flex items-center shrink-0" aria-hidden="true">
+        <span class="px-5 whitespace-nowrap">🇪🇬 SHIPPING ALL OVER EGYPT • DELIVERY WITHIN 1–3 DAYS</span>
+        <span class="px-5 whitespace-nowrap">✦ ALASLI LUXURY GIFTING</span>
+        <span class="px-5 whitespace-nowrap">🇪🇬 SHIPPING ALL OVER EGYPT • DELIVERY WITHIN 1–3 DAYS</span>
+        <span class="px-5 whitespace-nowrap">✦ ALASLI LUXURY GIFTING</span>
+      </div>
     </div>
   </div>
 
@@ -250,7 +262,7 @@
             <div class="text-[11px] text-zinc-400">✦ ALASLI الأصلي</div>
           </div>
         </div>
-        <span id="igCounter" class="text-[11px] text-zinc-400 font-semibold">1 / 3</span>
+        <span id="igCounter" dir="ltr" class="text-[11px] text-zinc-400 font-semibold">1 / 1</span>
       </div>
 
       <a href="https://www.instagram.com/alasli_eg1/" target="_blank" rel="noopener" class="block w-full text-center bg-[#536DFE] hover:bg-[#435ce8] text-white text-xs sm:text-sm font-semibold py-2.5 rounded-lg mb-4 transition">
@@ -588,7 +600,7 @@
       renderAll();
     });
 
-    // Instagram Slider (أضف أي بوست أو ريلز جديد في أول IG_ITEMS)
+    // Instagram Slider — حط صور/ريلز حسابك (@alasli_eg1) هنا لما تحب
     (function () {
       const IG_ITEMS = [
         {
@@ -596,16 +608,6 @@
           topLabel: "from me to you",
           body: "إذا كنتم تبحثون عن الجودة قبل السعر، فأنتم في المكان الصحيح. ✨\nلأن الجودة ليست خيارًا، بل معيارًا لا نتنازل عنه.",
           footer: "ALASLI_EG1"
-        },
-        {
-          type: "image",
-          img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80",
-          link: "https://www.instagram.com/alasli_eg1/"
-        },
-        {
-          type: "image",
-          img: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=80",
-          link: "https://www.instagram.com/alasli_eg1/"
         }
       ];
 
