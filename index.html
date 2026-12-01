@@ -1,2209 +1,293 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ALASLI | الأصلي — Luxury Gifts & Collection</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ALASLI | الأصلي — High-End Luxury Collection</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Google Fonts (نفس خطوطك الأصلية) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-main: #09090b;
-      --bg-surface: #111115;
-      --bg-card: #16161c;
-      --gold: #d4af37;
-      --gold-light: #f0d575;
-      --gold-dark: #8f6e1b;
-      --text-main: #f5f5f7;
-      --text-muted: #a1a1aa;
-      --border-gold: rgba(212, 175, 55, 0.24);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      font-family: 'Cairo', sans-serif;
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
-
-    .font-serif-lux {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-    }
-
-    /* Top Announcement Bar */
-    .top-bar {
-      background: linear-gradient(90deg, #6e5210, #d4af37, #f0d575, #d4af37, #6e5210);
-      color: #09090b;
-      font-weight: 800;
-      font-size: 12px;
-      letter-spacing: 0.6px;
-      padding: 8px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(9, 9, 11, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-gold);
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .icon-btn {
-      background: transparent;
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 17px;
-      transition: 0.2s ease;
-    }
-
-    .icon-btn:hover {
-      border-color: var(--gold);
-      color: var(--gold-light);
-    }
-
-    .brand-logo {
-      text-align: center;
-      text-decoration: none;
-      color: var(--text-main);
-    }
-
-    .brand-logo .en {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      color: var(--gold-light);
-      display: block;
-      line-height: 1.05;
-    }
-
-    .brand-logo .ar {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-main);
-      display: block;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .cart-btn {
-      position: relative;
-    }
-
-    .cart-count {
-      position: absolute;
-      top: -6px;
-      left: -6px;
-      background: var(--gold);
-      color: #09090b;
-      font-size: 11px;
-      font-weight: 800;
-      min-width: 19px;
-      height: 19px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 5px;
-    }
-
-    /* Drawer Navigation */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      z-index: 60;
-      display: none;
-    }
-
-    .drawer-backdrop.open {
-      display: block;
-    }
-
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: -320px;
-      width: 300px;
-      max-width: 85vw;
-      height: 100%;
-      background: var(--bg-surface);
-      border-left: 1px solid var(--border-gold);
-      z-index: 70;
-      padding: 22px 18px;
-      transition: right 0.28s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .drawer.open {
-      right: 0;
-    }
-
-    .drawer-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .drawer-links {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .drawer-links a,
-    .drawer-links button {
-      background: none;
-      border: none;
-      color: var(--text-main);
-      text-decoration: none;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      text-align: right;
-      cursor: pointer;
-      padding: 6px 0;
-      transition: color 0.2s;
-    }
-
-    .drawer-links a:hover,
-    .drawer-links button:hover {
-      color: var(--gold-light);
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 56px 20px 44px;
-      text-align: center;
-      background:
-        radial-gradient(circle at top, rgba(212, 175, 55, 0.14), transparent 60%),
-        var(--bg-main);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .heritage-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(212, 175, 55, 0.08);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-light);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(34px, 8vw, 54px);
-      line-height: 1.1;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 14px;
-    }
-
-    .hero h1 em {
-      font-style: italic;
-      color: var(--gold-light);
-    }
-
-    .hero p {
-      max-width: 540px;
-      margin: 0 auto 24px;
-      color: var(--text-muted);
-      font-size: 14px;
-    }
-
-    .btn-gold {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
-      color: #09090b;
-      font-weight: 800;
-      font-size: 13px;
-      letter-spacing: 0.7px;
-      padding: 12px 24px;
-      border-radius: 10px;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.18s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-gold:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.22);
-    }
-
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: transparent;
-      color: var(--gold-light);
-      border: 1px solid var(--border-gold);
-      font-weight: 700;
-      font-size: 12px;
-      padding: 8px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .btn-outline:hover {
-      background: rgba(212, 175, 55, 0.1);
-    }
-
-    /* Catalog Section */
-    .section-wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 36px 16px;
-    }
-
-    .section-kicker {
-      color: var(--gold);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-
-    .section-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 30px;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 14px;
-    }
-
-    /* Horizontal Swipe Best Sellers */
-    .best-sellers-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-gold);
-      border-radius: 16px;
-      padding: 18px 0 18px;
-      margin-bottom: 32px;
-    }
-
-    .best-sellers-head {
-      padding: 0 16px 12px;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .swipe-hint {
-      font-size: 11px;
-      color: var(--gold-light);
-    }
-
-    .horizontal-track {
-      display: flex;
-      gap: 14px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding: 4px 16px 8px;
-      scrollbar-width: none;
-    }
-
-    .horizontal-track::-webkit-scrollbar {
-      display: none;
-    }
-
-    .h-card {
-      flex: 0 0 70%;
-      max-width: 280px;
-      scroll-snap-align: start;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card-thumb {
-      position: relative;
-      aspect-ratio: 4 / 5;
-      background: #1c1c24;
-      overflow: hidden;
-    }
-
-    .card-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .cat-tag {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(9, 9, 11, 0.82);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-light);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .card-body {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-      justify-content: space-between;
-    }
-
-    .prod-name {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .prod-gift-note {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .card-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    .price {
-      color: var(--gold-light);
-      font-weight: 800;
-      font-size: 14px;
-    }
-
-    /* Filter Bar & Search */
-    .toolbar {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .search-input {
-      width: 100%;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      padding: 11px 14px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 13px;
-    }
-
-    .search-input:focus {
-      outline: none;
-      border-color: var(--gold);
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-    }
-
-    .tabs::-webkit-scrollbar {
-      display: none;
-    }
-
-    .tab-btn {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .tab-btn.active,
-    .tab-btn:hover {
-      background: rgba(212, 175, 55, 0.14);
-      border-color: var(--gold);
-      color: var(--gold-light);
-    }
-
-    /* Vertical Product Grid */
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    @media (min-width: 768px) {
-      .products-grid {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 18px;
-      }
-      .h-card {
-        flex: 0 0 250px;
-      }
-    }
-
-    .v-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.2s ease;
-    }
-
-    .v-card:hover {
-      border-color: var(--border-gold);
-    }
-
-    /* Instagram Direct Section */
-    .ig-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 18px;
-      max-width: 440px;
-      margin: 0 auto;
-    }
-
-    .ig-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .ig-user {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .ig-avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: #09090b;
-      border: 2px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--gold-light);
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .ig-follow-btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      background: #4f6ef7;
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 13px;
-      padding: 10px;
-      border-radius: 8px;
-      margin-bottom: 14px;
-    }
-
-    .ig-quote-box {
-      background: #f5f4f0;
-      color: #18181b;
-      border-radius: 10px;
-      padding: 28px 18px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    /* About Section */
-    .about-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 22px;
-      display: grid;
-      gap: 20px;
-    }
-
-    @media (min-width: 768px) {
-      .about-card {
-        grid-template-columns: 1.2fr 0.8fr;
-        align-items: center;
-      }
-    }
-
-    .about-media {
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--border-gold);
-      background: #141418;
-      aspect-ratio: 16 / 10;
-    }
-
-    .about-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: grayscale(100%) contrast(1.08);
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border-gold);
-      background: #070709;
-      padding: 36px 18px 28px;
-      text-align: center;
-      margin-top: 32px;
-    }
-
-    .footer-brand {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
-      color: var(--gold-light);
-      letter-spacing: 2px;
-      margin-bottom: 8px;
-    }
-
-    .footer-copy {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .admin-link-btn {
-      background: none;
-      border: none;
-      color: var(--gold);
-      font-family: inherit;
-      font-size: 12px;
-      text-decoration: underline;
-      cursor: pointer;
-      margin-top: 6px;
-    }
-
-    /* Cart & Admin Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      z-index: 80;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-box {
-      width: 100%;
-      max-width: 480px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-gold);
-      border-radius: 16px;
-      padding: 20px;
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 14px;
-    }
-
-    .cart-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border-subtle);
-      font-size: 13px;
-    }
-
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .qty-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
-      border: 1px solid var(--border-gold);
-      background: transparent;
-      color: var(--gold-light);
-      cursor: pointer;
-      font-weight: 700;
-    }
-
-    .field-group {
-      margin-bottom: 10px;
-    }
-
-    .field-group label {
-      display: block;
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .field-group input,
-    .field-group select {
-      width: 100%;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 13px;
-    }
-  </style>
-</head>
-<body>
-
-  <!-- 1. Top Announcement Bar -->
-  <div class="top-bar">
-    <span>DELIVERY WITHIN 1–3 DAYS</span>
-    <span>🇪🇬 SHIPPING ALL OVER EGYPT</span>
-  </div>
-
-  <!-- 2. Header -->
-  <header>
-    <button class="icon-btn" id="openDrawerBtn" aria-label="القائمة">☰</button>
-
-    <a href="#" class="brand-logo">
-      <span class="en">ALASLI</span>
-      <span class="ar">الأصلي</span>
-    </a>
-
-    <div class="header-actions">
-      <a href="#catalog" class="icon-btn" aria-label="بحث">🔍</a>
-      <button class="icon-btn cart-btn" id="openCartBtn" aria-label="السلة">
-        🛍️
-        <span class="cart-count" id="cartCount">0</span>
-      </button>
-    </div>
-  </header>
-
-  <!-- Slide Drawer -->
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="drawer" id="navDrawer">
-    <div class="drawer-header">
-      <div>
-        <div class="font-serif-lux" style="color:var(--gold-light);font-size:20px;font-weight:700;">ALASLI الأصلي</div>
-        <div style="font-size:11px;color:var(--text-muted);">Luxury Gifts & Collection</div>
-      </div>
-      <button class="icon-btn" id="closeDrawerBtn">✕</button>
-    </div>
-    <ul class="drawer-links">
-      <li><a href="#catalog" class="drawer-close-link">WATCHES, SUNGLASSES, ACCESSORIES & PERFUMES</a></li>
-      <li><a href="#catalog" data-cat="Gift Boxes" class="drawer-close-link">GIFT BOXES / هدايا</a></li>
-      <li><a href="#instagram-section" class="drawer-close-link">INSTAGRAM GALLERY (@alasli_eg1)</a></li>
-      <li><a href="#about-section" class="drawer-close-link">ABOUT US</a></li>
-      <li><button id="openAdminFromDrawer">🛡️ ADMIN PANEL</button></li>
-    </ul>
-  </aside>
-
-  <!-- 3. Hero Section -->
-  <section class="hero">
-    <div class="heritage-pill">● ORIGINAL LUXURY HERITAGE | الأصلي</div>
-    <h1>Elegance Beyond <em>Compromise</em></h1>
-    <p>
-      Discover curated timepieces, luxury eyewear, fine fragrances, and bespoke accessories in Egypt — crafted for effortless gifting.
-    </p>
-    <a href="#catalog" class="btn-gold">EXPLORE COLLECTION</a>
-  </section>
-
-  <!-- 4. Catalog + Horizontal Best Sellers -->
-  <section class="section-wrap" id="catalog">
-
-    <!-- Horizontal Swipe: الأكثر طلباً (يمين -> شمال) -->
-    <div class="best-sellers-box">
-      <div class="best-sellers-head">
-        <div>
-          <div class="section-kicker">MOST WANTED</div>
-          <h2 class="section-title" style="margin-bottom:0;">الأكثر طلباً</h2>
-        </div>
-        <span class="swipe-hint">← اسحب لليسار</span>
-      </div>
-      <div class="horizontal-track" id="bestSellersTrack"></div>
-    </div>
-
-    <!-- Main Vertical Collection -->
-    <div class="section-kicker">CURATED CATALOG</div>
-    <h2 class="section-title">The Luxury Collection</h2>
-
-    <div class="toolbar">
-      <input
-        type="text"
-        id="searchInput"
-        class="search-input"
-        placeholder="ابحث عن ساعة، نظارة، إكسسوار، برفان، أو بوكس هدية..."
-      />
-      <div class="tabs" id="categoryTabs">
-        <button class="tab-btn active" data-category="All">الكل</button>
-        <button class="tab-btn" data-category="Watches">الساعات</button>
-        <button class="tab-btn" data-category="Sunglasses">النظارات</button>
-        <button class="tab-btn" data-category="Accessories">الإكسسوارات</button>
-        <button class="tab-btn" data-category="Perfumes">البرفانات</button>
-        <button class="tab-btn" data-category="Gift Boxes">بوكسات الهدايا</button>
-      </div>
-    </div>
-
-    <div class="products-grid" id="productsGrid"></div>
-  </section>
-
-  <!-- 5. Direct From Instagram Section -->
-  <section class="section-wrap" id="instagram-section">
-    <div style="text-align:center;margin-bottom:18px;">
-      <div class="section-kicker">DIRECT FROM INSTAGRAM</div>
-      <h2 class="section-title" style="margin-bottom:4px;">Latest Additions & Posts (@alasli_eg1)</h2>
-    </div>
-    <div class="ig-card">
-      <div class="ig-top">
-        <div class="ig-user">
-          <div class="ig-avatar">ALASLI</div>
-          <div>
-            <div>alasli_eg1 ✦</div>
-            <div style="font-size:11px;color:var(--text-muted);font-weight:400;">Al-Asli | الأصلي</div>
-          </div>
-        </div>
-        <span style="font-size:12px;color:var(--gold-light);">✦</span>
-      </div>
-      <a href="https://www.instagram.com/alasli_eg1/" target="_blank" rel="noopener" class="ig-follow-btn">
-        Follow on Instagram
-      </a>
-      <div class="ig-quote-box">
-        إذا كنتم تبحثون عن الجودة قبل السعر، فأنتم في المكان الصحيح.
-        <br />
-        لأن الجودة ليست خيارًا، بل معيارًا لا نتنازل عنه.
-        <div style="margin-top:12px;font-size:11px;color:#52525b;">ALASLI_EG1</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. About Section -->
-  <section class="section-wrap" id="about-section">
-    <div class="about-card">
-      <div>
-        <div class="section-kicker">ABOUT ALASLI</div>
-        <h2 class="section-title">Uncompromising Quality & Authenticity</h2>
-        <p style="color:var(--text-muted);font-size:14px;">
-          At ALASLI (الأصلي), we represent curated gifting and everyday luxury in Egypt across watches, sunglasses, accessories, and fragrances. Each piece in our catalog is selected and prepared for presentation with precision.
-        </p>
-      </div>
-      <div class="about-media">
-        <img
-          src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80"
-          alt="ALASLI Quality Presentation"
-        />
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. Footer -->
-  <footer>
-    <div class="footer-brand">ALASLI الأصلي</div>
-    <p class="footer-copy">© 2026 ALASLI (الأصلي) Luxury Stores. All rights reserved.</p>
-    <button class="admin-link-btn" id="openAdminFromFooter">(Admin Panel)</button>
-  </footer>
-
-  <!-- Cart Modal -->
-  <div class="modal-backdrop" id="cartModal">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3 style="font-size:17px;color:var(--gold-light);">سلة الطلبات</h3>
-        <button class="icon-btn" id="closeCartBtn">✕</button>
-      </div>
-      <div id="cartItemsContainer"></div>
-      <div id="cartTotalBox" style="margin-top:14px;font-weight:800;font-size:15px;color:var(--gold-light);"></div>
-      <div style="margin-top:14px;display:flex;gap:10px;">
-        <button class="btn-gold" style="flex:1;" id="checkoutWhatsAppBtn">إتمام الطلب عبر واتساب</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Admin Modal (إضافة منتج سريع وتجربة التشكيلة) -->
-  <div class="modal-backdrop" id="adminModal">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3 style="font-size:17px;color:var(--gold-light);">Admin Panel — إضافة منتج</h3>
-        <button class="icon-btn" id="closeAdminBtn">✕</button>
-      </div>
-      <form id="addProductForm">
-        <div class="field-group">
-          <label>اسم المنتج</label>
-          <input type="text" id="newProdName" required placeholder="مثال: نظارة شمسية كلاسيك" />
-        </div>
-        <div class="field-group">
-          <label>القسم</label>
-          <select id="newProdCat">
-            <option value="Watches">الساعات (Watches)</option>
-            <option value="Sunglasses">النظارات (Sunglasses)</option>
-            <option value="Accessories">الإكسسوارات (Accessories)</option>
-            <option value="Perfumes">البرفانات (Perfumes)</option>
-            <option value="Gift Boxes">بوكسات الهدايا (Gift Boxes)</option>
-          </select>
-        </div>
-        <div class="field-group">
-          <label>السعر (ج.م)</label>
-          <input type="number" id="newProdPrice" required min="1" placeholder="مثال: 650" />
-        </div>
-        <div class="field-group">
-          <label>رابط الصورة (اختياري)</label>
-          <input type="url" id="newProdImg" placeholder="https://..." />
-        </div>
-        <div class="field-group" style="display:flex;align-items:center;gap:8px;">
-          <input type="checkbox" id="newProdBest" style="width:auto;" />
-          <label for="newProdBest" style="margin:0;">إظهار في شريط الأكثر طلباً (سحب أفقي)</label>
-        </div>
-        <button type="submit" class="btn-gold" style="width:100%;margin-top:6px;">حفظ وإضافة للمتجر</button>
-      </form>
-    </div>
-  </div>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <script>
-    const STORE_CONFIG = {
-      brandName: "ALASLI | الأصلي",
-      whatsappNumber: "201000000000", // غيّره لرقم الواتساب الخاص بك مع كود الدولة
-      instagramHandle: "@alasli_eg1"
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            gold: {
+              300: '#FCE788',
+              400: '#F1D260',
+              500: '#D4AF37',
+              600: '#AA820A',
+              700: '#856404',
+            },
+            charcoal: {
+              800: '#121212',
+              900: '#0A0A0A',
+              950: '#050505',
+            },
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            arabic: ['"Amiri"', 'serif'],
+          },
+        },
+      },
     };
-
-    const CATEGORY_LABELS = {
-      Watches: "الساعات",
-      Sunglasses: "النظارات",
-      Accessories: "الإكسسوارات",
-      Perfumes: "البرفانات",
-      "Gift Boxes": "بوكسات الهدايا"
-    };
-
-    // بداية نظيفة بالـ 4 أقسام + بوكسات الهدايا (ضع منتجاتك الفعلية هنا)
-    let PRODUCTS = [
-      {
-        id: 1,
-        name: "ساعة كلاسيك ستيل",
-        category: "Watches",
-        price: 850,
-        giftNote: "مناسبة للهدايا • تغليف جاهز",
-        bestSeller: true,
-        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80"
-      },
-      {
-        id: 2,
-        name: "نظارة شمسية فريم معدني",
-        category: "Sunglasses",
-        price: 550,
-        giftNote: "تأتي مع جراب وحماية عدسات",
-        bestSeller: true,
-        image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=700&q=80"
-      },
-      {
-        id: 3,
-        name: "سلسلة ستانلس ستيل",
-        category: "Accessories",
-        price: 380,
-        giftNote: "مقاومة للصدأ • تغليف أنيق",
-        bestSeller: true,
-        image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80"
-      },
-      {
-        id: 4,
-        name: "عطر عنبر وعود 100 مل",
-        category: "Perfumes",
-        price: 720,
-        giftNote: "ثبات قوي • مثالي كهدية",
-        bestSeller: true,
-        image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=80"
-      },
-      {
-        id: 5,
-        name: "بوكس هدية ساعة + برفان",
-        category: "Gift Boxes",
-        price: 1450,
-        giftNote: "تنسيق كامل جاهز للإهداء",
-        bestSeller: true,
-        image: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=80"
-      }
-    ];
-
-    let activeCategory = "All";
-    let searchQuery = "";
-    let cart = [];
-
-    const bestSellersTrack = document.getElementById("bestSellersTrack");
-    const productsGrid = document.getElementById("productsGrid");
-    const searchInput = document.getElementById("searchInput");
-    const categoryTabs = document.getElementById("categoryTabs");
-    const cartCount = document.getElementById("cartCount");
-
-    function renderBestSellers() {
-      const items = PRODUCTS.filter((p) => p.bestSeller);
-      if (!items.length) {
-        bestSellersTrack.innerHTML = `<p style="padding:0 16px;color:var(--text-muted);font-size:13px;">لا توجد منتجات مميزة في الأكثر طلباً حالياً.</p>`;
-        return;
-      }
-
-      bestSellersTrack.innerHTML = items
-        .map(
-          (item) => `
-          <article class="h-card">
-            <div class="card-thumb">
-              <img src="${item.image}" alt="${item.name}" loading="lazy" />
-              <span class="cat-tag">${CATEGORY_LABELS[item.category] || item.category}</span>
-            </div>
-            <div class="card-body">
-              <div>
-                <div class="prod-name">${item.name}</div>
-                <div class="prod-gift-note">${item.giftNote || ""}</div>
-              </div>
-              <div class="card-bottom">
-                <span class="price">${item.price} ج.م</span>
-                <button class="btn-outline" onclick="addToCart(${item.id})">+ أضف</button>
-              </div>
-            </div>
-          </article>
-        `
-        )
-        .join("");
-    }
-
-    function renderGrid() {
-      const filtered = PRODUCTS.filter((p) => {
-        const matchCat = activeCategory === "All" || p.category === activeCategory;
-        const q = searchQuery.trim().toLowerCase();
-        const matchSearch =
-          !q ||
-          p.name.toLowerCase().includes(q) ||
-          (CATEGORY_LABELS[p.category] || "").toLowerCase().includes(q);
-        return matchCat && matchSearch;
-      });
-
-      if (!filtered.length) {
-        productsGrid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:24px;">لا توجد منتجات مطابقة لهذا القسم أو البحث.</p>`;
-        return;
-      }
-
-      productsGrid.innerHTML = filtered
-        .map(
-          (item) => `
-          <article class="v-card">
-            <div class="card-thumb">
-              <img src="${item.image}" alt="${item.name}" loading="lazy" />
-              <span class="cat-tag">${CATEGORY_LABELS[item.category] || item.category}</span>
-            </div>
-            <div class="card-body">
-              <div>
-                <div class="prod-name">${item.name}</div>
-                <div class="prod-gift-note">${item.giftNote || ""}</div>
-              </div>
-              <div class="card-bottom">
-                <span class="price">${item.price} ج.م</span>
-                <button class="btn-outline" onclick="addToCart(${item.id})">+ أضف</button>
-              </div>
-            </div>
-          </article>
-        `
-        )
-        .join("");
-    }
-
-    function addToCart(id) {
-      const prod = PRODUCTS.find((p) => p.id === id);
-      if (!prod) return;
-      const existing = cart.find((c) => c.id === id);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ ...prod, qty: 1 });
-      }
-      updateCartBadge();
-    }
-
-    function changeQty(id, delta) {
-      const idx = cart.findIndex((c) => c.id === id);
-      if (idx === -1) return;
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      updateCartBadge();
-      renderCartModal();
-    }
-
-    function updateCartBadge() {
-      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-      cartCount.textContent = totalQty;
-    }
-
-    function renderCartModal() {
-      const container = document.getElementById("cartItemsContainer");
-      const totalBox = document.getElementById("cartTotalBox");
-
-      if (!cart.length) {
-        container.innerHTML = `<p style="color:var(--text-muted);font-size:13px;">السلة فارغة حالياً.</p>`;
-        totalBox.textContent = "";
-        return;
-      }
-
-      container.innerHTML = cart
-        .map(
-          (item) => `
-          <div class="cart-item">
-            <div>
-              <div style="font-weight:700;">${item.name}</div>
-              <div style="font-size:12px;color:var(--text-muted);">${item.price} ج.م للقطعة</div>
-            </div>
-            <div class="qty-controls">
-              <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
-              <span>${item.qty}</span>
-              <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
-            </div>
-          </div>
-        `
-        )
-        .join("");
-
-      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      totalBox.textContent = `الإجمالي: ${total} ج.م`;
-    }
-
-    // Tabs & Search
-    categoryTabs.addEventListener("click", (e) => {
-      const btn = e.target.closest(".tab-btn");
-      if (!btn) return;
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeCategory = btn.dataset.category;
-      renderGrid();
-    });
-
-    searchInput.addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderGrid();
-    });
-
-    // Drawer controls
-    const drawer = document.getElementById("navDrawer");
-    const drawerBackdrop = document.getElementById("drawerBackdrop");
-
-    function openDrawer() {
-      drawer.classList.add("open");
-      drawerBackdrop.classList.add("open");
-    }
-    function closeDrawer() {
-      drawer.classList.remove("open");
-      drawerBackdrop.classList.remove("open");
-    }
-
-    document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
-    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
-    drawerBackdrop.addEventListener("click", closeDrawer);
-
-    document.querySelectorAll(".drawer-close-link").forEach((link) => {
-      link.addEventListener("click", () => {
-        const cat = link.dataset.cat;
-        if (cat) {
-          activeCategory = cat;
-          document.querySelectorAll(".tab-btn").forEach((b) => {
-            b.classList.toggle("active", b.dataset.category === cat);
-          });
-          renderGrid();
-        }
-        closeDrawer();
-      });
-    });
-
-    // Cart Modal controls
-    const cartModal = document.getElementById("cartModal");
-    document.getElementById("openCartBtn").addEventListener("click", () => {
-      renderCartModal();
-      cartModal.classList.add("open");
-    });
-    document.getElementById("closeCartBtn").addEventListener("click", () => {
-      cartModal.classList.remove("open");
-    });
-
-    document.getElementById("checkoutWhatsAppBtn").addEventListener("click", () => {
-      if (!cart.length) return;
-      const lines = cart.map((i) => `• ${i.name} × ${i.qty} = ${i.price * i.qty} ج.م`).join("\n");
-      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      const msg = `مرحباً ${STORE_CONFIG.brandName}، أرغب في طلب:\n${lines}\nالإجمالي: ${total} ج.م`;
-      const url = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
-      window.open(url, "_blank", "noopener");
-    });
-
-    // Admin Modal controls
-    const adminModal = document.getElementById("adminModal");
-    function openAdmin() {
-      closeDrawer();
-      adminModal.classList.add("open");
-    }
-    document.getElementById("openAdminFromDrawer").addEventListener("click", openAdmin);
-    document.getElementById("openAdminFromFooter").addEventListener("click", openAdmin);
-    document.getElementById("closeAdminBtn").addEventListener("click", () => {
-      adminModal.classList.remove("open");
-    });
-
-    document.getElementById("addProductForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("newProdName").value.trim();
-      const category = document.getElementById("newProdCat").value;
-      const price = Number(document.getElementById("newProdPrice").value);
-      const image =
-        document.getElementById("newProdImg").value.trim() ||
-        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80";
-      const bestSeller = document.getElementById("newProdBest").checked;
-
-      if (!name || !price) return;
-
-      PRODUCTS.unshift({
-        id: Date.now(),
-        name,
-        category,
-        price,
-        giftNote: "إضافة جديدة • جاهز للإهداء",
-        bestSeller,
-        image
-      });
-
-      e.target.reset();
-      adminModal.classList.remove("open");
-      renderBestSellers();
-      renderGrid();
-    });
-
-    // Initial Render
-    renderBestSellers();
-    renderGrid();
   </script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ALASLI | الأصلي — Luxury Gifts & Collection</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
   <style>
-    :root {
-      --bg-main: #09090b;
-      --bg-surface: #111115;
-      --bg-card: #16161c;
-      --gold: #d4af37;
-      --gold-light: #f0d575;
-      --gold-dark: #8f6e1b;
-      --text-main: #f5f5f7;
-      --text-muted: #a1a1aa;
-      --border-gold: rgba(212, 175, 55, 0.24);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      font-family: 'Cairo', sans-serif;
-      line-height: 1.65;
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      max-width: 100%;
       overflow-x: hidden;
-    }
-
-    .font-serif-lux {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-    }
-
-    /* Top Announcement Bar */
-    .top-bar {
-      background: linear-gradient(90deg, #6e5210, #d4af37, #f0d575, #d4af37, #6e5210);
-      color: #09090b;
-      font-weight: 800;
-      font-size: 12px;
-      letter-spacing: 0.6px;
-      padding: 8px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(9, 9, 11, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-gold);
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .icon-btn {
-      background: transparent;
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 17px;
-      transition: 0.2s ease;
-    }
-
-    .icon-btn:hover {
-      border-color: var(--gold);
-      color: var(--gold-light);
-    }
-
-    .brand-logo {
-      text-align: center;
-      text-decoration: none;
-      color: var(--text-main);
-    }
-
-    .brand-logo .en {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      color: var(--gold-light);
-      display: block;
-      line-height: 1.05;
-    }
-
-    .brand-logo .ar {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-main);
-      display: block;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .cart-btn {
-      position: relative;
-    }
-
-    .cart-count {
-      position: absolute;
-      top: -6px;
-      left: -6px;
-      background: var(--gold);
-      color: #09090b;
-      font-size: 11px;
-      font-weight: 800;
-      min-width: 19px;
-      height: 19px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 5px;
-    }
-
-    /* Drawer Navigation */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      z-index: 60;
-      display: none;
-    }
-
-    .drawer-backdrop.open {
-      display: block;
-    }
-
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: -320px;
-      width: 300px;
-      max-width: 85vw;
-      height: 100%;
-      background: var(--bg-surface);
-      border-left: 1px solid var(--border-gold);
-      z-index: 70;
-      padding: 22px 18px;
-      transition: right 0.28s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .drawer.open {
-      right: 0;
-    }
-
-    .drawer-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .drawer-links {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .drawer-links a,
-    .drawer-links button {
-      background: none;
-      border: none;
-      color: var(--text-main);
-      text-decoration: none;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      text-align: right;
-      cursor: pointer;
-      padding: 6px 0;
-      transition: color 0.2s;
-    }
-
-    .drawer-links a:hover,
-    .drawer-links button:hover {
-      color: var(--gold-light);
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 56px 20px 44px;
-      text-align: center;
-      background:
-        radial-gradient(circle at top, rgba(212, 175, 55, 0.14), transparent 60%),
-        var(--bg-main);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .heritage-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(212, 175, 55, 0.08);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-light);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(34px, 8vw, 54px);
-      line-height: 1.1;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 14px;
-    }
-
-    .hero h1 em {
-      font-style: italic;
-      color: var(--gold-light);
-    }
-
-    .hero p {
-      max-width: 540px;
-      margin: 0 auto 24px;
-      color: var(--text-muted);
-      font-size: 14px;
-    }
-
-    .btn-gold {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
-      color: #09090b;
-      font-weight: 800;
-      font-size: 13px;
-      letter-spacing: 0.7px;
-      padding: 12px 24px;
-      border-radius: 10px;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.18s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-gold:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.22);
-    }
-
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: transparent;
-      color: var(--gold-light);
-      border: 1px solid var(--border-gold);
-      font-weight: 700;
-      font-size: 12px;
-      padding: 8px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .btn-outline:hover {
-      background: rgba(212, 175, 55, 0.1);
-    }
-
-    /* Catalog Section */
-    .section-wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 36px 16px;
-    }
-
-    .section-kicker {
-      color: var(--gold);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-
-    .section-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 30px;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 14px;
-    }
-
-    /* Horizontal Swipe Best Sellers */
-    .best-sellers-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-gold);
-      border-radius: 16px;
-      padding: 18px 0 18px;
-      margin-bottom: 32px;
-    }
-
-    .best-sellers-head {
-      padding: 0 16px 12px;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .swipe-hint {
-      font-size: 11px;
-      color: var(--gold-light);
-    }
-
-    .horizontal-track {
-      display: flex;
-      gap: 14px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding: 4px 16px 8px;
-      scrollbar-width: none;
-    }
-
-    .horizontal-track::-webkit-scrollbar {
-      display: none;
-    }
-
-    .h-card {
-      flex: 0 0 70%;
-      max-width: 280px;
-      scroll-snap-align: start;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card-thumb {
-      position: relative;
-      aspect-ratio: 4 / 5;
-      background: #1c1c24;
-      overflow: hidden;
-    }
-
-    .card-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .cat-tag {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(9, 9, 11, 0.82);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-light);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .card-body {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-      justify-content: space-between;
-    }
-
-    .prod-name {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .prod-gift-note {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .card-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    .price {
-      color: var(--gold-light);
-      font-weight: 800;
-      font-size: 14px;
-    }
-
-    /* Filter Bar & Search */
-    .toolbar {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .search-input {
-      width: 100%;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      padding: 11px 14px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 13px;
-    }
-
-    .search-input:focus {
-      outline: none;
-      border-color: var(--gold);
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-    }
-
-    .tabs::-webkit-scrollbar {
-      display: none;
-    }
-
-    .tab-btn {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .tab-btn.active,
-    .tab-btn:hover {
-      background: rgba(212, 175, 55, 0.14);
-      border-color: var(--gold);
-      color: var(--gold-light);
-    }
-
-    /* Vertical Product Grid */
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    @media (min-width: 768px) {
-      .products-grid {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 18px;
-      }
-      .h-card {
-        flex: 0 0 250px;
-      }
-    }
-
-    .v-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.2s ease;
-    }
-
-    .v-card:hover {
-      border-color: var(--border-gold);
-    }
-
-    /* Instagram Direct Section */
-    .ig-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 18px;
-      max-width: 440px;
-      margin: 0 auto;
-    }
-
-    .ig-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .ig-user {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .ig-avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: #09090b;
-      border: 2px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--gold-light);
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .ig-follow-btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      background: #4f6ef7;
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 13px;
-      padding: 10px;
-      border-radius: 8px;
-      margin-bottom: 14px;
-    }
-
-    .ig-quote-box {
-      background: #f5f4f0;
-      color: #18181b;
-      border-radius: 10px;
-      padding: 28px 18px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    /* About Section */
-    .about-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 22px;
-      display: grid;
-      gap: 20px;
-    }
-
-    @media (min-width: 768px) {
-      .about-card {
-        grid-template-columns: 1.2fr 0.8fr;
-        align-items: center;
-      }
-    }
-
-    .about-media {
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--border-gold);
-      background: #141418;
-      aspect-ratio: 16 / 10;
-    }
-
-    .about-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: grayscale(100%) contrast(1.08);
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border-gold);
-      background: #070709;
-      padding: 36px 18px 28px;
-      text-align: center;
-      margin-top: 32px;
-    }
-
-    .footer-brand {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
-      color: var(--gold-light);
-      letter-spacing: 2px;
-      margin-bottom: 8px;
-    }
-
-    .footer-copy {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .admin-link-btn {
-      background: none;
-      border: none;
-      color: var(--gold);
-      font-family: inherit;
-      font-size: 12px;
-      text-decoration: underline;
-      cursor: pointer;
-      margin-top: 6px;
-    }
-
-    /* Cart & Admin Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      z-index: 80;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-box {
-      width: 100%;
-      max-width: 480px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-gold);
-      border-radius: 16px;
-      padding: 20px;
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 14px;
-    }
-
-    .cart-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border-subtle);
-      font-size: 13px;
-    }
-
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .qty-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
-      border: 1px solid var(--border-gold);
-      background: transparent;
-      color: var(--gold-light);
-      cursor: pointer;
-      font-weight: 700;
-    }
-
-    .field-group {
-      margin-bottom: 10px;
-    }
-
-    .field-group label {
-      display: block;
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .field-group input,
-    .field-group select {
-      width: 100%;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 13px;
+      background-color: #050505;
+      color: #F4F4F5;
+      font-family: 'Plus Jakarta Sans', 'Amiri', sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #FCE788 0%, #D4AF37 50%, #AA820A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #F1D260 0%, #D4AF37 50%, #AA820A 100%);
+      color: #050505;
     }
   </style>
 </head>
-<body>
+<body class="bg-charcoal-950 text-zinc-100 antialiased">
 
-  <!-- 1. Top Announcement Bar -->
-  <div class="top-bar">
+  <!-- Top Bar -->
+  <div class="bg-charcoal-900 border-b border-gold-500/20 text-[11px] tracking-widest uppercase py-2 px-4 flex justify-between items-center text-gold-400">
     <span>DELIVERY WITHIN 1–3 DAYS</span>
     <span>🇪🇬 SHIPPING ALL OVER EGYPT</span>
   </div>
 
-  <!-- 2. Header -->
-  <header>
-    <button class="icon-btn" id="openDrawerBtn" aria-label="القائمة">☰</button>
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-charcoal-950/90 backdrop-blur-md border-b border-white/10 px-4 py-3.5 flex items-center justify-between">
+    <button id="menuBtn" class="text-zinc-200 hover:text-gold-400 text-lg p-1" aria-label="Menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
 
-    <a href="#" class="brand-logo">
-      <span class="en">ALASLI</span>
-      <span class="ar">الأصلي</span>
+    <a href="#" class="text-center leading-none">
+      <span class="font-serif text-xl tracking-[0.22em] font-bold gold-gradient-text block">ALASLI</span>
+      <span class="font-arabic text-sm text-zinc-300 block mt-0.5">الأصلي</span>
     </a>
 
-    <div class="header-actions">
-      <a href="#catalog" class="icon-btn" aria-label="بحث">🔍</a>
-      <button class="icon-btn cart-btn" id="openCartBtn" aria-label="السلة">
-        🛍️
-        <span class="cart-count" id="cartCount">0</span>
+    <div class="flex items-center gap-3">
+      <a href="#collection" class="text-zinc-300 hover:text-gold-400 text-base p-1" aria-label="Search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </a>
+      <button id="cartBtn" class="relative text-zinc-200 hover:text-gold-400 text-lg p-1" aria-label="Cart">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span id="cartBadge" class="absolute -top-1.5 -left-1.5 bg-gold-500 text-charcoal-950 text-[10px] font-bold rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-1">0</span>
       </button>
     </div>
   </header>
 
   <!-- Slide Drawer -->
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="drawer" id="navDrawer">
-    <div class="drawer-header">
-      <div>
-        <div class="font-serif-lux" style="color:var(--gold-light);font-size:20px;font-weight:700;">ALASLI الأصلي</div>
-        <div style="font-size:11px;color:var(--text-muted);">Luxury Gifts & Collection</div>
+  <div id="drawerBackdrop" class="fixed inset-0 bg-black/75 z-50 hidden"></div>
+  <aside id="drawer" class="fixed top-0 right-0 h-full w-72 max-w-[85vw] bg-charcoal-900 border-l border-gold-500/25 z-50 translate-x-full transition-transform duration-300 p-6 flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between pb-4 mb-6 border-b border-white/10">
+        <div>
+          <span class="font-serif text-lg font-bold gold-gradient-text tracking-widest block">ALASLI</span>
+          <span class="font-arabic text-xs text-zinc-400">الأصلي • Luxury Gifts</span>
+        </div>
+        <button id="closeDrawerBtn" class="text-zinc-400 hover:text-white text-xl">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
       </div>
-      <button class="icon-btn" id="closeDrawerBtn">✕</button>
+      <nav class="flex flex-col gap-4 text-sm tracking-wider uppercase font-medium">
+        <a href="#collection" class="drawer-link hover:text-gold-400 transition">WATCHES, SUNGLASSES, ACCESSORIES & PERFUMES</a>
+        <a href="#collection" data-cat="Gift Boxes" class="drawer-link hover:text-gold-400 transition">GIFT BOXES / هدايا</a>
+        <a href="#instagram" class="drawer-link hover:text-gold-400 transition">INSTAGRAM GALLERY (@alasli_eg1)</a>
+        <a href="#about" class="drawer-link hover:text-gold-400 transition">ABOUT US</a>
+        <button id="openAdminBtn" class="text-right text-gold-400 hover:text-gold-300 transition uppercase pt-2 border-t border-white/10">
+          <i class="fa-solid fa-shield-halved ml-1"></i> ADMIN PANEL
+        </button>
+      </nav>
     </div>
-    <ul class="drawer-links">
-      <li><a href="#catalog" class="drawer-close-link">WATCHES, SUNGLASSES, ACCESSORIES & PERFUMES</a></li>
-      <li><a href="#catalog" data-cat="Gift Boxes" class="drawer-close-link">GIFT BOXES / هدايا</a></li>
-      <li><a href="#instagram-section" class="drawer-close-link">INSTAGRAM GALLERY (@alasli_eg1)</a></li>
-      <li><a href="#about-section" class="drawer-close-link">ABOUT US</a></li>
-      <li><button id="openAdminFromDrawer">🛡️ ADMIN PANEL</button></li>
-    </ul>
+    <p class="text-[11px] text-zinc-500">ALASLI | الأصلي — Egypt</p>
   </aside>
 
-  <!-- 3. Hero Section -->
-  <section class="hero">
-    <div class="heritage-pill">● ORIGINAL LUXURY HERITAGE | الأصلي</div>
-    <h1>Elegance Beyond <em>Compromise</em></h1>
-    <p>
-      Discover curated timepieces, luxury eyewear, fine fragrances, and bespoke accessories in Egypt — crafted for effortless gifting.
+  <!-- Hero -->
+  <section class="relative py-16 px-5 text-center border-b border-white/10 bg-[radial-gradient(circle_at_top,rgba(212,175,55,0.14),transparent_65%)]">
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-300 text-[11px] tracking-widest uppercase mb-5">
+      <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+      ORIGINAL LUXURY HERITAGE | الأصلي
+    </div>
+    <h1 class="font-serif text-4xl sm:text-5xl font-bold leading-tight mb-4">
+      Elegance Beyond <span class="italic font-normal gold-gradient-text">Compromise</span>
+    </h1>
+    <p class="max-w-xl mx-auto text-sm text-zinc-400 mb-7 leading-relaxed">
+      Discover curated timepieces, luxury eyewear, fine fragrances, and bespoke accessories in Egypt — ready for signature gifting.
     </p>
-    <a href="#catalog" class="btn-gold">EXPLORE COLLECTION</a>
+    <a href="#collection" class="gold-btn inline-block px-7 py-3 rounded-lg text-xs font-bold tracking-widest uppercase shadow-lg shadow-gold-500/15">
+      EXPLORE COLLECTION
+    </a>
   </section>
 
-  <!-- 4. Catalog + Horizontal Best Sellers -->
-  <section class="section-wrap" id="catalog">
+  <!-- Collection Section -->
+  <section id="collection" class="max-w-6xl mx-auto px-4 py-10">
 
-    <!-- Horizontal Swipe: الأكثر طلباً (يمين -> شمال) -->
-    <div class="best-sellers-box">
-      <div class="best-sellers-head">
+    <!-- 1. شريط الأكثر طلباً: سحب أفقي من اليمين للشمال -->
+    <div class="bg-charcoal-900/90 border border-gold-500/25 rounded-2xl py-5 mb-10">
+      <div class="px-4 mb-3 flex items-end justify-between">
         <div>
-          <div class="section-kicker">MOST WANTED</div>
-          <h2 class="section-title" style="margin-bottom:0;">الأكثر طلباً</h2>
+          <p class="text-[11px] tracking-[0.2em] uppercase text-gold-400 font-semibold">MOST WANTED</p>
+          <h2 class="font-serif text-2xl font-bold text-white">الأكثر طلباً</h2>
         </div>
-        <span class="swipe-hint">← اسحب لليسار</span>
+        <span class="text-xs text-gold-300">← اسحب لليسار</span>
       </div>
-      <div class="horizontal-track" id="bestSellersTrack"></div>
+
+      <div id="bestSellersRow" dir="rtl" class="flex gap-3.5 overflow-x-auto no-scrollbar px-4 snap-x snap-mandatory"></div>
     </div>
 
-    <!-- Main Vertical Collection -->
-    <div class="section-kicker">CURATED CATALOG</div>
-    <h2 class="section-title">The Luxury Collection</h2>
+    <!-- 2. الشبكة الرأسية والأقسام الجديدة -->
+    <div class="mb-5">
+      <p class="text-[11px] tracking-[0.2em] uppercase text-gold-400 font-semibold">CURATED CATALOG</p>
+      <h2 class="font-serif text-3xl font-bold text-white">The Luxury Collection</h2>
+    </div>
 
-    <div class="toolbar">
+    <!-- Search + Category Tabs -->
+    <div class="flex flex-col gap-3 mb-6">
       <input
-        type="text"
         id="searchInput"
-        class="search-input"
+        type="text"
         placeholder="ابحث عن ساعة، نظارة، إكسسوار، برفان، أو بوكس هدية..."
+        class="w-full bg-charcoal-900 border border-white/10 focus:border-gold-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-500 outline-none"
       />
-      <div class="tabs" id="categoryTabs">
-        <button class="tab-btn active" data-category="All">الكل</button>
-        <button class="tab-btn" data-category="Watches">الساعات</button>
-        <button class="tab-btn" data-category="Sunglasses">النظارات</button>
-        <button class="tab-btn" data-category="Accessories">الإكسسوارات</button>
-        <button class="tab-btn" data-category="Perfumes">البرفانات</button>
-        <button class="tab-btn" data-category="Gift Boxes">بوكسات الهدايا</button>
+      <div id="tabsContainer" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button data-cat="All" class="cat-tab active px-4 py-2 rounded-full text-xs font-semibold border border-gold-500 bg-gold-500/15 text-gold-300 whitespace-nowrap">الكل</button>
+        <button data-cat="Watches" class="cat-tab px-4 py-2 rounded-full text-xs font-semibold border border-white/10 bg-charcoal-900 text-zinc-400 hover:border-gold-500/40 whitespace-nowrap">الساعات</button>
+        <button data-cat="Sunglasses" class="cat-tab px-4 py-2 rounded-full text-xs font-semibold border border-white/10 bg-charcoal-900 text-zinc-400 hover:border-gold-500/40 whitespace-nowrap">النظارات</button>
+        <button data-cat="Accessories" class="cat-tab px-4 py-2 rounded-full text-xs font-semibold border border-white/10 bg-charcoal-900 text-zinc-400 hover:border-gold-500/40 whitespace-nowrap">الإكسسوارات</button>
+        <button data-cat="Perfumes" class="cat-tab px-4 py-2 rounded-full text-xs font-semibold border border-white/10 bg-charcoal-900 text-zinc-400 hover:border-gold-500/40 whitespace-nowrap">البرفانات</button>
+        <button data-cat="Gift Boxes" class="cat-tab px-4 py-2 rounded-full text-xs font-semibold border border-white/10 bg-charcoal-900 text-zinc-400 hover:border-gold-500/40 whitespace-nowrap">بوكسات الهدايا</button>
       </div>
     </div>
 
-    <div class="products-grid" id="productsGrid"></div>
+    <!-- Vertical Grid (سحب لتحت) -->
+    <div id="productsGrid" class="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-5"></div>
   </section>
 
-  <!-- 5. Direct From Instagram Section -->
-  <section class="section-wrap" id="instagram-section">
-    <div style="text-align:center;margin-bottom:18px;">
-      <div class="section-kicker">DIRECT FROM INSTAGRAM</div>
-      <h2 class="section-title" style="margin-bottom:4px;">Latest Additions & Posts (@alasli_eg1)</h2>
+  <!-- Instagram Section -->
+  <section id="instagram" class="max-w-4xl mx-auto px-4 py-10 border-t border-white/10">
+    <div class="text-center mb-6">
+      <p class="text-[11px] tracking-[0.2em] uppercase text-gold-400 font-semibold">DIRECT FROM INSTAGRAM</p>
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">Latest Additions & Posts (@alasli_eg1)</h2>
     </div>
-    <div class="ig-card">
-      <div class="ig-top">
-        <div class="ig-user">
-          <div class="ig-avatar">ALASLI</div>
+    <div class="max-w-md mx-auto bg-charcoal-900 border border-white/10 rounded-2xl p-4">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-full bg-charcoal-950 border border-gold-500 flex items-center justify-center font-serif text-xs font-bold text-gold-300">ALASLI</div>
           <div>
-            <div>alasli_eg1 ✦</div>
-            <div style="font-size:11px;color:var(--text-muted);font-weight:400;">Al-Asli | الأصلي</div>
+            <div class="text-sm font-semibold text-white">alasli_eg1 <i class="fa-solid fa-circle-check text-sky-400 text-xs"></i></div>
+            <div class="text-[11px] text-zinc-400 font-arabic">الأصلي • Luxury Gifts</div>
           </div>
         </div>
-        <span style="font-size:12px;color:var(--gold-light);">✦</span>
       </div>
-      <a href="https://www.instagram.com/alasli_eg1/" target="_blank" rel="noopener" class="ig-follow-btn">
-        Follow on Instagram
+      <a href="https://www.instagram.com/alasli_eg1/" target="_blank" rel="noopener" class="block w-full text-center bg-[#536DFE] hover:bg-[#435ce8] text-white text-xs font-semibold py-2.5 rounded-lg mb-3 transition">
+        <i class="fa-brands fa-instagram ml-1"></i> Follow on Instagram
       </a>
-      <div class="ig-quote-box">
+      <div class="bg-[#F6F5F0] text-zinc-900 rounded-xl py-8 px-5 text-center font-arabic text-sm leading-relaxed">
         إذا كنتم تبحثون عن الجودة قبل السعر، فأنتم في المكان الصحيح.
         <br />
         لأن الجودة ليست خيارًا، بل معيارًا لا نتنازل عنه.
-        <div style="margin-top:12px;font-size:11px;color:#52525b;">ALASLI_EG1</div>
+        <div class="mt-3 text-[10px] tracking-widest uppercase text-zinc-500 font-sans">ALASLI_EG1</div>
       </div>
     </div>
   </section>
 
-  <!-- 6. About Section -->
-  <section class="section-wrap" id="about-section">
-    <div class="about-card">
+  <!-- About Section -->
+  <section id="about" class="max-w-5xl mx-auto px-4 py-10 border-t border-white/10">
+    <div class="bg-charcoal-900 border border-white/10 rounded-2xl p-6 grid md:grid-cols-2 gap-6 items-center">
       <div>
-        <div class="section-kicker">ABOUT ALASLI</div>
-        <h2 class="section-title">Uncompromising Quality & Authenticity</h2>
-        <p style="color:var(--text-muted);font-size:14px;">
-          At ALASLI (الأصلي), we represent curated gifting and everyday luxury in Egypt across watches, sunglasses, accessories, and fragrances. Each piece in our catalog is selected and prepared for presentation with precision.
+        <p class="text-[11px] tracking-[0.2em] uppercase text-gold-400 font-semibold mb-1">ABOUT ALASLI</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-3">Uncompromising Quality & Authenticity</h2>
+        <p class="text-sm text-zinc-400 leading-relaxed">
+          At ALASLI (الأصلي), we represent curated gifting and refined everyday style in Egypt across watches, sunglasses, accessories, and fragrances. Every piece is selected and prepared for presentation with precision.
         </p>
       </div>
-      <div class="about-media">
+      <div class="rounded-xl overflow-hidden border border-gold-500/20 aspect-[16/10] bg-charcoal-950">
         <img
           src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80"
-          alt="ALASLI Quality Presentation"
+          alt="ALASLI Luxury Presentation"
+          class="w-full h-full object-cover grayscale contrast-110"
         />
       </div>
     </div>
   </section>
 
-  <!-- 7. Footer -->
-  <footer>
-    <div class="footer-brand">ALASLI الأصلي</div>
-    <p class="footer-copy">© 2026 ALASLI (الأصلي) Luxury Stores. All rights reserved.</p>
-    <button class="admin-link-btn" id="openAdminFromFooter">(Admin Panel)</button>
+  <!-- Footer -->
+  <footer class="border-t border-gold-500/20 bg-charcoal-950 py-9 px-4 text-center">
+    <div class="font-serif text-2xl font-bold gold-gradient-text tracking-widest mb-1">ALASLI <span class="font-arabic text-base font-normal text-zinc-200">الأصلي</span></div>
+    <p class="text-xs text-zinc-500">© 2026 ALASLI (الأصلي) Luxury Stores. All rights reserved.</p>
+    <button id="openAdminFooterBtn" class="text-xs text-gold-400 hover:underline mt-1.5">(Admin Panel)</button>
   </footer>
 
   <!-- Cart Modal -->
-  <div class="modal-backdrop" id="cartModal">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3 style="font-size:17px;color:var(--gold-light);">سلة الطلبات</h3>
-        <button class="icon-btn" id="closeCartBtn">✕</button>
+  <div id="cartModal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
+    <div class="bg-charcoal-900 border border-gold-500/30 rounded-2xl w-full max-w-md p-5 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+        <h3 class="font-serif text-lg font-bold text-gold-300">سلة الطلبات</h3>
+        <button id="closeCartBtn" class="text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <div id="cartItemsContainer"></div>
-      <div id="cartTotalBox" style="margin-top:14px;font-weight:800;font-size:15px;color:var(--gold-light);"></div>
-      <div style="margin-top:14px;display:flex;gap:10px;">
-        <button class="btn-gold" style="flex:1;" id="checkoutWhatsAppBtn">إتمام الطلب عبر واتساب</button>
-      </div>
+      <div id="cartList" class="space-y-2.5 text-sm"></div>
+      <div id="cartTotal" class="mt-4 pt-3 border-t border-white/10 font-bold text-gold-300 text-sm"></div>
+      <button id="whatsappOrderBtn" class="gold-btn w-full mt-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider">
+        إرسال الطلب عبر واتساب
+      </button>
     </div>
   </div>
 
-  <!-- Admin Modal (إضافة منتج سريع وتجربة التشكيلة) -->
-  <div class="modal-backdrop" id="adminModal">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3 style="font-size:17px;color:var(--gold-light);">Admin Panel — إضافة منتج</h3>
-        <button class="icon-btn" id="closeAdminBtn">✕</button>
+  <!-- Admin Modal -->
+  <div id="adminModal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4">
+    <div class="bg-charcoal-900 border border-gold-500/30 rounded-2xl w-full max-w-md p-5">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+        <h3 class="font-serif text-lg font-bold text-gold-300">Admin Panel — إضافة منتج</h3>
+        <button id="closeAdminBtn" class="text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <form id="addProductForm">
-        <div class="field-group">
-          <label>اسم المنتج</label>
-          <input type="text" id="newProdName" required placeholder="مثال: نظارة شمسية كلاسيك" />
-        </div>
-        <div class="field-group">
-          <label>القسم</label>
-          <select id="newProdCat">
-            <option value="Watches">الساعات (Watches)</option>
-            <option value="Sunglasses">النظارات (Sunglasses)</option>
-            <option value="Accessories">الإكسسوارات (Accessories)</option>
-            <option value="Perfumes">البرفانات (Perfumes)</option>
-            <option value="Gift Boxes">بوكسات الهدايا (Gift Boxes)</option>
-          </select>
-        </div>
-        <div class="field-group">
-          <label>السعر (ج.م)</label>
-          <input type="number" id="newProdPrice" required min="1" placeholder="مثال: 650" />
-        </div>
-        <div class="field-group">
-          <label>رابط الصورة (اختياري)</label>
-          <input type="url" id="newProdImg" placeholder="https://..." />
-        </div>
-        <div class="field-group" style="display:flex;align-items:center;gap:8px;">
-          <input type="checkbox" id="newProdBest" style="width:auto;" />
-          <label for="newProdBest" style="margin:0;">إظهار في شريط الأكثر طلباً (سحب أفقي)</label>
-        </div>
-        <button type="submit" class="btn-gold" style="width:100%;margin-top:6px;">حفظ وإضافة للمتجر</button>
+      <form id="adminForm" class="space-y-3 text-sm">
+        <input id="pName" type="text" required placeholder="اسم المنتج" class="w-full bg-charcoal-950 border border-white/10 rounded-lg px-3 py-2 text-white" />
+        <select id="pCat" class="w-full bg-charcoal-950 border border-white/10 rounded-lg px-3 py-2 text-white">
+          <option value="Watches">الساعات (Watches)</option>
+          <option value="Sunglasses">النظارات (Sunglasses)</option>
+          <option value="Accessories">الإكسسوارات (Accessories)</option>
+          <option value="Perfumes">البرفانات (Perfumes)</option>
+          <option value="Gift Boxes">بوكسات الهدايا (Gift Boxes)</option>
+        </select>
+        <input id="pPrice" type="number" required min="1" placeholder="السعر بالجنيه" class="w-full bg-charcoal-950 border border-white/10 rounded-lg px-3 py-2 text-white" />
+        <input id="pImg" type="url" placeholder="رابط الصورة (اختياري)" class="w-full bg-charcoal-950 border border-white/10 rounded-lg px-3 py-2 text-white" />
+        <label class="flex items-center gap-2 text-xs text-zinc-300">
+          <input id="pBest" type="checkbox" class="accent-amber-400" />
+          إضافة إلى شريط الأكثر طلباً (سحب أفقي)
+        </label>
+        <button type="submit" class="gold-btn w-full py-2.5 rounded-xl text-xs font-bold uppercase">حفظ المنتج</button>
       </form>
     </div>
   </div>
 
   <script>
-    const STORE_CONFIG = {
-      brandName: "ALASLI | الأصلي",
-      whatsappNumber: "201000000000", // غيّره لرقم الواتساب الخاص بك مع كود الدولة
-      instagramHandle: "@alasli_eg1"
+    const CONFIG = {
+      brand: "ALASLI | الأصلي",
+      whatsapp: "201000000000" // عدّل الرقم هنا
     };
 
-    const CATEGORY_LABELS = {
+    const CAT_AR = {
       Watches: "الساعات",
       Sunglasses: "النظارات",
       Accessories: "الإكسسوارات",
@@ -2211,302 +295,227 @@
       "Gift Boxes": "بوكسات الهدايا"
     };
 
-    // بداية نظيفة بالـ 4 أقسام + بوكسات الهدايا (ضع منتجاتك الفعلية هنا)
-    let PRODUCTS = [
+    // تصفير المنتجات القديمة وبدء التشكيلة الجديدة
+    let products = [
       {
         id: 1,
         name: "ساعة كلاسيك ستيل",
         category: "Watches",
         price: 850,
-        giftNote: "مناسبة للهدايا • تغليف جاهز",
+        giftTag: "مناسبة للهدايا",
         bestSeller: true,
-        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80"
+        img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80"
       },
       {
         id: 2,
         name: "نظارة شمسية فريم معدني",
         category: "Sunglasses",
         price: 550,
-        giftNote: "تأتي مع جراب وحماية عدسات",
+        giftTag: "مع جراب واقي",
         bestSeller: true,
-        image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=700&q=80"
+        img: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=700&q=80"
       },
       {
         id: 3,
-        name: "سلسلة ستانلس ستيل",
+        name: "إكسسوار ستانلس ستيل",
         category: "Accessories",
         price: 380,
-        giftNote: "مقاومة للصدأ • تغليف أنيق",
+        giftTag: "تغليف هدايا أنيق",
         bestSeller: true,
-        image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80"
+        img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80"
       },
       {
         id: 4,
-        name: "عطر عنبر وعود 100 مل",
+        name: "عطر شرقي فاخر",
         category: "Perfumes",
         price: 720,
-        giftNote: "ثبات قوي • مثالي كهدية",
+        giftTag: "ثبات مميز للهدايا",
         bestSeller: true,
-        image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=80"
+        img: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=80"
       },
       {
         id: 5,
-        name: "بوكس هدية ساعة + برفان",
+        name: "بوكس هدايا متكامل",
         category: "Gift Boxes",
         price: 1450,
-        giftNote: "تنسيق كامل جاهز للإهداء",
+        giftTag: "جاهز للإهداء فوراً",
         bestSeller: true,
-        image: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=80"
+        img: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=80"
       }
     ];
 
-    let activeCategory = "All";
-    let searchQuery = "";
+    let selectedCat = "All";
+    let searchText = "";
     let cart = [];
 
-    const bestSellersTrack = document.getElementById("bestSellersTrack");
-    const productsGrid = document.getElementById("productsGrid");
-    const searchInput = document.getElementById("searchInput");
-    const categoryTabs = document.getElementById("categoryTabs");
-    const cartCount = document.getElementById("cartCount");
-
-    function renderBestSellers() {
-      const items = PRODUCTS.filter((p) => p.bestSeller);
-      if (!items.length) {
-        bestSellersTrack.innerHTML = `<p style="padding:0 16px;color:var(--text-muted);font-size:13px;">لا توجد منتجات مميزة في الأكثر طلباً حالياً.</p>`;
-        return;
-      }
-
-      bestSellersTrack.innerHTML = items
-        .map(
-          (item) => `
-          <article class="h-card">
-            <div class="card-thumb">
-              <img src="${item.image}" alt="${item.name}" loading="lazy" />
-              <span class="cat-tag">${CATEGORY_LABELS[item.category] || item.category}</span>
+    function cardTemplate(p, isHorizontal = false) {
+      const widthClass = isHorizontal ? "w-[70%] sm:w-60 shrink-0 snap-start" : "";
+      return `
+        <div class="${widthClass} bg-charcoal-900 border border-white/10 hover:border-gold-500/40 rounded-2xl overflow-hidden flex flex-col transition">
+          <div class="relative aspect-[4/5] bg-charcoal-800 overflow-hidden">
+            <img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover" />
+            <span class="absolute top-2.5 right-2.5 bg-charcoal-950/85 border border-gold-500/30 text-gold-300 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
+              ${CAT_AR[p.category] || p.category}
+            </span>
+          </div>
+          <div class="p-3.5 flex flex-col justify-between flex-1 gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-white leading-snug">${p.name}</h3>
+              <p class="text-[11px] text-zinc-400 mt-0.5">${p.giftTag || ""}</p>
             </div>
-            <div class="card-body">
-              <div>
-                <div class="prod-name">${item.name}</div>
-                <div class="prod-gift-note">${item.giftNote || ""}</div>
-              </div>
-              <div class="card-bottom">
-                <span class="price">${item.price} ج.م</span>
-                <button class="btn-outline" onclick="addToCart(${item.id})">+ أضف</button>
-              </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <span class="text-sm font-bold text-gold-300">${p.price} ج.م</span>
+              <button onclick="addToCart(${p.id})" class="px-3 py-1.5 rounded-lg border border-gold-500/40 text-gold-300 hover:bg-gold-500/15 text-xs font-semibold">
+                + أضف
+              </button>
             </div>
-          </article>
-        `
-        )
-        .join("");
+          </div>
+        </div>
+      `;
     }
 
-    function renderGrid() {
-      const filtered = PRODUCTS.filter((p) => {
-        const matchCat = activeCategory === "All" || p.category === activeCategory;
-        const q = searchQuery.trim().toLowerCase();
-        const matchSearch =
-          !q ||
-          p.name.toLowerCase().includes(q) ||
-          (CATEGORY_LABELS[p.category] || "").toLowerCase().includes(q);
-        return matchCat && matchSearch;
+    function renderAll() {
+      const bestRow = document.getElementById("bestSellersRow");
+      const bestItems = products.filter((p) => p.bestSeller);
+      bestRow.innerHTML = bestItems.length
+        ? bestItems.map((p) => cardTemplate(p, true)).join("")
+        : `<p class="text-xs text-zinc-400">لا توجد منتجات في الأكثر طلباً حالياً.</p>`;
+
+      const grid = document.getElementById("productsGrid");
+      const filtered = products.filter((p) => {
+        const matchCat = selectedCat === "All" || p.category === selectedCat;
+        const q = searchText.trim().toLowerCase();
+        const matchQ = !q || p.name.toLowerCase().includes(q) || (CAT_AR[p.category] || "").includes(q);
+        return matchCat && matchQ;
       });
 
-      if (!filtered.length) {
-        productsGrid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:24px;">لا توجد منتجات مطابقة لهذا القسم أو البحث.</p>`;
-        return;
-      }
-
-      productsGrid.innerHTML = filtered
-        .map(
-          (item) => `
-          <article class="v-card">
-            <div class="card-thumb">
-              <img src="${item.image}" alt="${item.name}" loading="lazy" />
-              <span class="cat-tag">${CATEGORY_LABELS[item.category] || item.category}</span>
-            </div>
-            <div class="card-body">
-              <div>
-                <div class="prod-name">${item.name}</div>
-                <div class="prod-gift-note">${item.giftNote || ""}</div>
-              </div>
-              <div class="card-bottom">
-                <span class="price">${item.price} ج.م</span>
-                <button class="btn-outline" onclick="addToCart(${item.id})">+ أضف</button>
-              </div>
-            </div>
-          </article>
-        `
-        )
-        .join("");
+      grid.innerHTML = filtered.length
+        ? filtered.map((p) => cardTemplate(p, false)).join("")
+        : `<p class="col-span-full text-center text-sm text-zinc-400 py-8">لا توجد منتجات مطابقة.</p>`;
     }
 
-    function addToCart(id) {
-      const prod = PRODUCTS.find((p) => p.id === id);
+    window.addToCart = function (id) {
+      const prod = products.find((x) => x.id === id);
       if (!prod) return;
-      const existing = cart.find((c) => c.id === id);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ ...prod, qty: 1 });
-      }
-      updateCartBadge();
-    }
+      const found = cart.find((x) => x.id === id);
+      if (found) found.qty += 1;
+      else cart.push({ ...prod, qty: 1 });
+      updateCartUI();
+    };
 
-    function changeQty(id, delta) {
-      const idx = cart.findIndex((c) => c.id === id);
+    window.changeQty = function (id, diff) {
+      const idx = cart.findIndex((x) => x.id === id);
       if (idx === -1) return;
-      cart[idx].qty += delta;
+      cart[idx].qty += diff;
       if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      updateCartBadge();
-      renderCartModal();
+      updateCartUI();
+      renderCartList();
+    };
+
+    function updateCartUI() {
+      document.getElementById("cartBadge").textContent = cart.reduce((s, x) => s + x.qty, 0);
     }
 
-    function updateCartBadge() {
-      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-      cartCount.textContent = totalQty;
-    }
-
-    function renderCartModal() {
-      const container = document.getElementById("cartItemsContainer");
-      const totalBox = document.getElementById("cartTotalBox");
-
+    function renderCartList() {
+      const list = document.getElementById("cartList");
+      const totalEl = document.getElementById("cartTotal");
       if (!cart.length) {
-        container.innerHTML = `<p style="color:var(--text-muted);font-size:13px;">السلة فارغة حالياً.</p>`;
-        totalBox.textContent = "";
+        list.innerHTML = `<p class="text-zinc-400">السلة فارغة.</p>`;
+        totalEl.textContent = "";
         return;
       }
-
-      container.innerHTML = cart
+      list.innerHTML = cart
         .map(
           (item) => `
-          <div class="cart-item">
+          <div class="flex items-center justify-between py-2 border-b border-white/10">
             <div>
-              <div style="font-weight:700;">${item.name}</div>
-              <div style="font-size:12px;color:var(--text-muted);">${item.price} ج.م للقطعة</div>
+              <div class="font-semibold text-white">${item.name}</div>
+              <div class="text-xs text-zinc-400">${item.price} ج.م</div>
             </div>
-            <div class="qty-controls">
-              <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+            <div class="flex items-center gap-2">
+              <button onclick="changeQty(${item.id}, -1)" class="w-6 h-6 rounded border border-gold-500/40 text-gold-300">-</button>
               <span>${item.qty}</span>
-              <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+              <button onclick="changeQty(${item.id}, 1)" class="w-6 h-6 rounded border border-gold-500/40 text-gold-300">+</button>
             </div>
           </div>
         `
         )
         .join("");
-
-      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      totalBox.textContent = `الإجمالي: ${total} ج.م`;
+      const sum = cart.reduce((s, x) => s + x.price * x.qty, 0);
+      totalEl.textContent = `الإجمالي: ${sum} ج.م`;
     }
 
-    // Tabs & Search
-    categoryTabs.addEventListener("click", (e) => {
-      const btn = e.target.closest(".tab-btn");
+    document.getElementById("tabsContainer").addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-tab");
       if (!btn) return;
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeCategory = btn.dataset.category;
-      renderGrid();
+      document.querySelectorAll(".cat-tab").forEach((b) => {
+        b.classList.remove("active", "border-gold-500", "bg-gold-500/15", "text-gold-300");
+        b.classList.add("border-white/10", "bg-charcoal-900", "text-zinc-400");
+      });
+      btn.classList.add("active", "border-gold-500", "bg-gold-500/15", "text-gold-300");
+      btn.classList.remove("border-white/10", "bg-charcoal-900", "text-zinc-400");
+      selectedCat = btn.dataset.cat;
+      renderAll();
     });
 
-    searchInput.addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderGrid();
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchText = e.target.value;
+      renderAll();
     });
 
-    // Drawer controls
-    const drawer = document.getElementById("navDrawer");
-    const drawerBackdrop = document.getElementById("drawerBackdrop");
-
-    function openDrawer() {
-      drawer.classList.add("open");
-      drawerBackdrop.classList.add("open");
-    }
-    function closeDrawer() {
-      drawer.classList.remove("open");
-      drawerBackdrop.classList.remove("open");
-    }
-
-    document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
+    // Drawer
+    const drawer = document.getElementById("drawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+    const openDrawer = () => { drawer.classList.remove("translate-x-full"); backdrop.classList.remove("hidden"); };
+    const closeDrawer = () => { drawer.classList.add("translate-x-full"); backdrop.classList.add("hidden"); };
+    document.getElementById("menuBtn").addEventListener("click", openDrawer);
     document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
-    drawerBackdrop.addEventListener("click", closeDrawer);
-
-    document.querySelectorAll(".drawer-close-link").forEach((link) => {
-      link.addEventListener("click", () => {
-        const cat = link.dataset.cat;
-        if (cat) {
-          activeCategory = cat;
-          document.querySelectorAll(".tab-btn").forEach((b) => {
-            b.classList.toggle("active", b.dataset.category === cat);
-          });
-          renderGrid();
+    backdrop.addEventListener("click", closeDrawer);
+    document.querySelectorAll(".drawer-link").forEach((a) => {
+      a.addEventListener("click", () => {
+        if (a.dataset.cat) {
+          selectedCat = a.dataset.cat;
+          renderAll();
         }
         closeDrawer();
       });
     });
 
-    // Cart Modal controls
+    // Cart Modal
     const cartModal = document.getElementById("cartModal");
-    document.getElementById("openCartBtn").addEventListener("click", () => {
-      renderCartModal();
-      cartModal.classList.add("open");
-    });
-    document.getElementById("closeCartBtn").addEventListener("click", () => {
-      cartModal.classList.remove("open");
-    });
-
-    document.getElementById("checkoutWhatsAppBtn").addEventListener("click", () => {
+    document.getElementById("cartBtn").addEventListener("click", () => { renderCartList(); cartModal.classList.remove("hidden"); cartModal.classList.add("flex"); });
+    document.getElementById("closeCartBtn").addEventListener("click", () => { cartModal.classList.add("hidden"); cartModal.classList.remove("flex"); });
+    document.getElementById("whatsappOrderBtn").addEventListener("click", () => {
       if (!cart.length) return;
-      const lines = cart.map((i) => `• ${i.name} × ${i.qty} = ${i.price * i.qty} ج.م`).join("\n");
-      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      const msg = `مرحباً ${STORE_CONFIG.brandName}، أرغب في طلب:\n${lines}\nالإجمالي: ${total} ج.م`;
-      const url = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
-      window.open(url, "_blank", "noopener");
+      const lines = cart.map((x) => `• ${x.name} × ${x.qty} = ${x.price * x.qty} ج.م`).join("\n");
+      const sum = cart.reduce((s, x) => s + x.price * x.qty, 0);
+      const text = `طلب جديد من ${CONFIG.brand}:\n${lines}\nالإجمالي: ${sum} ج.م`;
+      window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
     });
 
-    // Admin Modal controls
+    // Admin Modal
     const adminModal = document.getElementById("adminModal");
-    function openAdmin() {
-      closeDrawer();
-      adminModal.classList.add("open");
-    }
-    document.getElementById("openAdminFromDrawer").addEventListener("click", openAdmin);
-    document.getElementById("openAdminFromFooter").addEventListener("click", openAdmin);
-    document.getElementById("closeAdminBtn").addEventListener("click", () => {
-      adminModal.classList.remove("open");
-    });
+    const openAdmin = () => { closeDrawer(); adminModal.classList.remove("hidden"); adminModal.classList.add("flex"); };
+    document.getElementById("openAdminBtn").addEventListener("click", openAdmin);
+    document.getElementById("openAdminFooterBtn").addEventListener("click", openAdmin);
+    document.getElementById("closeAdminBtn").addEventListener("click", () => { adminModal.classList.add("hidden"); adminModal.classList.remove("flex"); });
 
-    document.getElementById("addProductForm").addEventListener("submit", (e) => {
+    document.getElementById("adminForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = document.getElementById("newProdName").value.trim();
-      const category = document.getElementById("newProdCat").value;
-      const price = Number(document.getElementById("newProdPrice").value);
-      const image =
-        document.getElementById("newProdImg").value.trim() ||
-        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80";
-      const bestSeller = document.getElementById("newProdBest").checked;
-
+      const name = document.getElementById("pName").value.trim();
+      const category = document.getElementById("pCat").value;
+      const price = Number(document.getElementById("pPrice").value);
+      const img = document.getElementById("pImg").value.trim() || "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80";
+      const bestSeller = document.getElementById("pBest").checked;
       if (!name || !price) return;
-
-      PRODUCTS.unshift({
-        id: Date.now(),
-        name,
-        category,
-        price,
-        giftNote: "إضافة جديدة • جاهز للإهداء",
-        bestSeller,
-        image
-      });
-
+      products.unshift({ id: Date.now(), name, category, price, giftTag: "إضافة جديدة", bestSeller, img });
       e.target.reset();
-      adminModal.classList.remove("open");
-      renderBestSellers();
-      renderGrid();
+      adminModal.classList.add("hidden");
+      adminModal.classList.remove("flex");
+      renderAll();
     });
 
-    // Initial Render
-    renderBestSellers();
-    renderGrid();
+    renderAll();
   </script>
 </body>
 </html>
