@@ -314,6 +314,7 @@
         <img
           src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80"
           alt="ALASLI Luxury Presentation"
+          referrerpolicy="no-referrer"
           class="w-full h-full object-cover grayscale contrast-110"
         />
       </div>
@@ -805,6 +806,60 @@
     let searchText = "";
     let cart = [];
 
+    function escapeAttr(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    window.handleImgError = function (imgEl, fallbackListJson, titleText) {
+      try {
+        const list = JSON.parse(decodeURIComponent(fallbackListJson || "[]"));
+        let idx = Number(imgEl.dataset.fbIdx || "0") + 1;
+        if (idx < list.length) {
+          imgEl.dataset.fbIdx = String(idx);
+          imgEl.src = list[idx];
+          return;
+        }
+      } catch (err) {}
+
+      const parent = imgEl.parentElement;
+      if (parent) {
+        parent.innerHTML = `
+          <div class="w-full h-full flex flex-col items-center justify-center p-3 text-center bg-gradient-to-b from-charcoal-800 to-charcoal-950">
+            <i class="fa-solid fa-gem text-gold-400/70 text-xl mb-1.5"></i>
+            <span class="text-[11px] font-bold text-gold-300 leading-snug line-clamp-2">${escapeAttr(titleText || "ALASLI")}</span>
+          </div>
+        `;
+      }
+    };
+
+    function renderProductImage(src, alt, imgsArray, extraClass = "w-full h-full object-cover") {
+      const safeImgs = encodeURIComponent(JSON.stringify(imgsArray && imgsArray.length ? imgsArray : (src ? [src] : [])));
+      const initialSrc = src || (imgsArray && imgsArray[0]) || "";
+      if (!initialSrc) {
+        return `
+          <div class="w-full h-full flex flex-col items-center justify-center p-3 text-center bg-gradient-to-b from-charcoal-800 to-charcoal-950">
+            <i class="fa-solid fa-gem text-gold-400/70 text-xl mb-1.5"></i>
+            <span class="text-[11px] font-bold text-gold-300 leading-snug line-clamp-2">${escapeAttr(alt || "ALASLI")}</span>
+          </div>
+        `;
+      }
+      return `
+        <img
+          src="${escapeAttr(initialSrc)}"
+          alt="${escapeAttr(alt)}"
+          data-fb-idx="0"
+          referrerpolicy="no-referrer"
+          onerror="window.handleImgError(this, '${safeImgs}', '${encodeURIComponent(alt || "ALASLI")}')"
+          class="${extraClass}"
+        />
+      `;
+    }
+
     function getItemQty(id) {
       const found = cart.find((x) => x.id === id);
       return found ? found.qty : 0;
@@ -832,12 +887,13 @@
       const widthClass = isHorizontal ? "w-[70%] sm:w-60 shrink-0 snap-start" : "";
       const discount = p.discount ?? 20;
       const computedOld = p.oldPrice || (discount > 0 ? Math.round(p.price / (1 - discount / 100)) : null);
-      const coverImg = (p.images && p.images[0]) || p.img || "";
+      const imgs = p.images && p.images.length ? p.images : (p.img ? [p.img] : []);
+      const coverImg = imgs[0] || "";
 
       return `
         <div onclick="openProductModal(${p.id})" role="button" tabindex="0" class="${widthClass} bg-charcoal-900 border border-white/10 hover:border-gold-500/40 rounded-2xl overflow-hidden flex flex-col transition cursor-pointer">
           <div class="relative aspect-[4/5] bg-charcoal-800 overflow-hidden">
-            ${coverImg ? `<img src="${coverImg}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-zinc-600 text-xs">بدون صورة</div>`}
+            ${renderProductImage(coverImg, p.name, imgs, "w-full h-full object-cover")}
             <span class="absolute top-2.5 right-2.5 bg-charcoal-950/85 border border-gold-500/30 text-gold-300 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
               ${CAT_AR[p.category] || p.category}
             </span>
@@ -889,6 +945,22 @@
         : `<p class="col-span-full text-center text-sm text-zinc-400 py-8">القسم جاهز — ابعت منتجاتك وهنضيفها هنا.</p>`;
     }
 
+    window.selectModalThumb = function (src, thumbEl) {
+      const mainImg = document.getElementById("modalMainImg");
+      if (mainImg) {
+        mainImg.src = src;
+        mainImg.dataset.fbIdx = "0";
+      }
+      document.querySelectorAll(".modal-thumb-btn").forEach((b) => {
+        b.classList.remove("border-gold-400");
+        b.classList.add("border-white/15");
+      });
+      if (thumbEl) {
+        thumbEl.classList.remove("border-white/15");
+        thumbEl.classList.add("border-gold-400");
+      }
+    };
+
     window.openProductModal = function (id) {
       const p = products.find((x) => x.id === id);
       if (!p) return;
@@ -911,12 +983,12 @@
           ${imgs.length ? `
             <div class="space-y-2">
               <div class="aspect-[4/3] w-full rounded-xl overflow-hidden bg-charcoal-950 border border-white/10">
-                <img id="modalMainImg" src="${imgs[0]}" alt="${p.name}" class="w-full h-full object-cover" />
+                <img id="modalMainImg" src="${escapeAttr(imgs[0])}" alt="${escapeAttr(p.name)}" data-fb-idx="0" referrerpolicy="no-referrer" onerror="window.handleImgError(this, '${encodeURIComponent(JSON.stringify(imgs))}', '${encodeURIComponent(p.name)}')" class="w-full h-full object-cover" />
               </div>
               <div class="grid grid-cols-3 sm:grid-cols-4 gap-2">
                 ${imgs.map((src, idx) => `
-                  <button type="button" onclick="document.getElementById('modalMainImg').src='${src}'" class="aspect-[4/3] rounded-lg overflow-hidden border border-white/15 hover:border-gold-400 bg-charcoal-950 transition">
-                    <img src="${src}" alt="${p.name} ${idx + 1}" class="w-full h-full object-cover" />
+                  <button type="button" onclick="window.selectModalThumb('${escapeAttr(src)}', this)" class="modal-thumb-btn aspect-[4/3] rounded-lg overflow-hidden border ${idx === 0 ? "border-gold-400" : "border-white/15"} hover:border-gold-400 bg-charcoal-950 transition">
+                    <img src="${escapeAttr(src)}" alt="${escapeAttr(p.name)} ${idx + 1}" referrerpolicy="no-referrer" onerror="window.handleImgError(this, '${encodeURIComponent(JSON.stringify(imgs))}', '${encodeURIComponent(p.name)}')" class="w-full h-full object-cover" />
                   </button>
                 `).join("")}
               </div>
@@ -1182,7 +1254,7 @@
         } else {
           contentEl.innerHTML = `
             <a href="${item.link || "https://www.instagram.com/alasli_eg1/"}" target="_blank" rel="noopener" class="w-full h-full block">
-              <img src="${item.img}" alt="ALASLI Post" class="w-full h-full object-cover" />
+              <img src="${item.img}" alt="ALASLI Post" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
             </a>
           `;
         }
