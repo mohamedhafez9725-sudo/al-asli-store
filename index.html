@@ -223,9 +223,14 @@
     </div>
 
     <!-- 2. الشبكة الرأسية والأقسام الجديدة -->
-    <div class="mb-5">
-      <p class="text-[11px] tracking-[0.2em] uppercase text-gold-400 font-semibold">CURATED CATALOG</p>
-      <h2 class="font-serif text-3xl font-bold text-white">The Luxury Collection</h2>
+    <div class="mb-5 flex items-end justify-between gap-3 flex-wrap">
+      <div>
+        <p class="text-[11px] tracking-[0.2em] uppercase text-gold-400 font-semibold">CURATED CATALOG</p>
+        <h2 class="font-serif text-3xl font-bold text-white">The Luxury Collection</h2>
+      </div>
+      <button type="button" onclick="window.forceReloadAllImages()" class="text-xs px-3 py-1.5 rounded-lg border border-gold-500/35 bg-charcoal-900 text-gold-300 hover:bg-gold-500/15 transition">
+        <i class="fa-solid fa-rotate-right ml-1"></i> إعادة تحميل الصور
+      </button>
     </div>
 
     <!-- Search + Category Tabs -->
@@ -830,7 +835,13 @@
         .replace(/>/g, "&gt;");
     }
 
-    // تحميل ذكي متتابع + إعادة محاولة تلقائية لتفادي Rate Limit السيرفر
+    function toProxyUrl(url) {
+      if (!url || !url.startsWith("http")) return url;
+      if (url.includes("wsrv.nl")) return url;
+      return "https://wsrv.nl/?url=" + encodeURIComponent(url.replace(/^https?:\/\//, "")) + "&w=700&output=jpg&q=85";
+    }
+
+    // تحميل متتابع بفاصل 140ms لتفادي Rate Limit السيرفر
     let imgQueueTimer = null;
     function startQueuedImageLoader() {
       if (imgQueueTimer) clearInterval(imgQueueTimer);
@@ -848,8 +859,12 @@
           el.removeAttribute("data-queued-src");
           el.src = src;
         }
-      }, 120);
+      }, 140);
     }
+
+    window.forceReloadAllImages = function () {
+      renderAll();
+    };
 
     window.handleImgLoad = function (imgEl) {
       const parent = imgEl.parentElement;
@@ -862,21 +877,22 @@
         list = JSON.parse(decodeURIComponent(fallbackListEncoded || "[]"));
       } catch (e) {}
 
-      const retries = Number(imgEl.dataset.retries || "0");
-      if (retries < 2 && imgEl.src) {
-        imgEl.dataset.retries = String(retries + 1);
-        const baseSrc = imgEl.src.split("?")[0];
-        setTimeout(() => {
-          imgEl.src = baseSrc + "?r=" + (retries + 1);
-        }, 900 * (retries + 1));
+      const idx = Number(imgEl.dataset.fbIdx || "0");
+      const stage = Number(imgEl.dataset.stage || "0");
+      const currentRaw = list[idx] || "";
+
+      // المرحلة 0: جرّب البروكسي السريع للصورة الحالية
+      if (stage === 0 && currentRaw) {
+        imgEl.dataset.stage = "1";
+        imgEl.src = toProxyUrl(currentRaw);
         return;
       }
 
-      const idx = Number(imgEl.dataset.fbIdx || "0") + 1;
-      if (idx < list.length) {
-        imgEl.dataset.fbIdx = String(idx);
-        imgEl.dataset.retries = "0";
-        imgEl.src = list[idx];
+      // المرحلة 1: جرّب الصورة اللي بعدها في قائمة المنتج مباشرة
+      if (idx + 1 < list.length) {
+        imgEl.dataset.fbIdx = String(idx + 1);
+        imgEl.dataset.stage = "0";
+        imgEl.src = list[idx + 1];
         return;
       }
 
@@ -913,7 +929,7 @@
           data-queued-src="${escapeAttr(initialSrc)}"
           alt="${escapeAttr(alt)}"
           data-fb-idx="0"
-          data-retries="0"
+          data-stage="0"
           referrerpolicy="no-referrer"
           onload="window.handleImgLoad(this)"
           onerror="window.handleImgError(this, '${safeImgs}', '${safeTitle}')"
@@ -1014,7 +1030,7 @@
       if (mainImg) {
         mainImg.src = src;
         mainImg.dataset.fbIdx = "0";
-        mainImg.dataset.retries = "0";
+        mainImg.dataset.stage = "0";
       }
       document.querySelectorAll(".modal-thumb-btn").forEach((b) => {
         b.classList.remove("border-gold-400");
@@ -1050,12 +1066,12 @@
           ${imgs.length ? `
             <div class="space-y-2">
               <div class="aspect-[4/3] w-full rounded-xl overflow-hidden bg-charcoal-950 border border-white/10">
-                <img id="modalMainImg" src="${escapeAttr(imgs[0])}" alt="${escapeAttr(p.name)}" data-fb-idx="0" data-retries="0" referrerpolicy="no-referrer" onerror="window.handleImgError(this, '${safeImgs}', '${safeTitle}')" class="w-full h-full object-cover" />
+                <img id="modalMainImg" src="${escapeAttr(imgs[0])}" alt="${escapeAttr(p.name)}" data-fb-idx="0" data-stage="0" referrerpolicy="no-referrer" onerror="window.handleImgError(this, '${safeImgs}', '${safeTitle}')" class="w-full h-full object-cover" />
               </div>
               <div class="grid grid-cols-3 sm:grid-cols-4 gap-2">
                 ${imgs.map((src, idx) => `
                   <button type="button" onclick="window.selectModalThumb('${escapeAttr(src)}', this)" class="modal-thumb-btn aspect-[4/3] rounded-lg overflow-hidden border ${idx === 0 ? "border-gold-400" : "border-white/15"} hover:border-gold-400 bg-charcoal-950 transition">
-                    <img src="${escapeAttr(src)}" alt="${escapeAttr(p.name)} ${idx + 1}" data-fb-idx="${idx}" data-retries="0" referrerpolicy="no-referrer" onerror="window.handleImgError(this, '${safeImgs}', '${safeTitle}')" class="w-full h-full object-cover" />
+                    <img src="${escapeAttr(src)}" alt="${escapeAttr(p.name)} ${idx + 1}" data-fb-idx="${idx}" data-stage="0" referrerpolicy="no-referrer" onerror="window.handleImgError(this, '${safeImgs}', '${safeTitle}')" class="w-full h-full object-cover" />
                   </button>
                 `).join("")}
               </div>
