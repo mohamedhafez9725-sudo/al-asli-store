@@ -66,6 +66,7 @@
       color: #050505;
     }
 
+    /* شريط علوي متصل ورا بعضه بدون وقفة أو رجوع */
     @keyframes seamlessMarquee {
       0% { transform: translateX(0%); }
       100% { transform: translateX(-50%); }
@@ -83,6 +84,7 @@
       will-change: transform;
     }
 
+    /* حركة النقطة الذهبية -> أحمر -> تطفي وتنور */
     @keyframes heritageDotPulse {
       0%, 100% {
         background-color: #D4AF37;
@@ -106,16 +108,6 @@
       border-radius: 9999px;
       display: inline-block;
       animation: heritageDotPulse 2.4s ease-in-out infinite;
-    }
-
-    @keyframes shimmerBg {
-      0% { background-position: -200% 0; }
-      100% { background-position: 200% 0; }
-    }
-    .img-skeleton {
-      background: linear-gradient(90deg, #121212 25%, #1e1c16 50%, #121212 75%);
-      background-size: 200% 100%;
-      animation: shimmerBg 1.6s infinite linear;
     }
   </style>
 </head>
@@ -209,7 +201,7 @@
   <!-- Collection Section -->
   <section id="collection" class="max-w-6xl mx-auto px-4 py-10">
 
-    <!-- 1. الأكثر طلباً -->
+    <!-- 1. الأكثر طلباً: سحب أفقي من اليمين للشمال -->
     <div class="bg-charcoal-900/90 border border-gold-500/25 rounded-2xl py-5 mb-10">
       <div class="px-4 mb-3 flex items-end justify-between">
         <div>
@@ -223,14 +215,9 @@
     </div>
 
     <!-- 2. الشبكة الرأسية والأقسام الجديدة -->
-    <div class="mb-5 flex items-end justify-between gap-3 flex-wrap">
-      <div>
-        <p class="text-[11px] tracking-[0.2em] uppercase text-gold-400 font-semibold">CURATED CATALOG</p>
-        <h2 class="font-serif text-3xl font-bold text-white">The Luxury Collection</h2>
-      </div>
-      <button type="button" onclick="window.forceReloadAllImages()" class="text-xs px-3 py-1.5 rounded-lg border border-gold-500/35 bg-charcoal-900 text-gold-300 hover:bg-gold-500/15 transition">
-        <i class="fa-solid fa-rotate-right ml-1"></i> إعادة تحميل الصور
-      </button>
+    <div class="mb-5">
+      <p class="text-[11px] tracking-[0.2em] uppercase text-gold-400 font-semibold">CURATED CATALOG</p>
+      <h2 class="font-serif text-3xl font-bold text-white">The Luxury Collection</h2>
     </div>
 
     <!-- Search + Category Tabs -->
@@ -327,7 +314,6 @@
         <img
           src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80"
           alt="ALASLI Luxury Presentation"
-          referrerpolicy="no-referrer"
           class="w-full h-full object-cover grayscale contrast-110"
         />
       </div>
@@ -819,125 +805,6 @@
     let searchText = "";
     let cart = [];
 
-    function escapeAttr(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-    }
-
-    function toProxyUrl(url) {
-      if (!url || !url.startsWith("http")) return url;
-      if (url.includes("wsrv.nl")) return url;
-      return "https://wsrv.nl/?url=" + encodeURIComponent(url.replace(/^https?:\/\//, "")) + "&w=700&output=jpg&q=85";
-    }
-
-    // تحميل متتابع بفاصل 140ms لتفادي Rate Limit السيرفر
-    let imgQueueTimer = null;
-    function startQueuedImageLoader() {
-      if (imgQueueTimer) clearInterval(imgQueueTimer);
-      const pending = Array.from(document.querySelectorAll("img[data-queued-src]"));
-      let i = 0;
-      imgQueueTimer = setInterval(() => {
-        if (i >= pending.length) {
-          clearInterval(imgQueueTimer);
-          imgQueueTimer = null;
-          return;
-        }
-        const el = pending[i++];
-        const src = el.getAttribute("data-queued-src");
-        if (src) {
-          el.removeAttribute("data-queued-src");
-          el.src = src;
-        }
-      }, 140);
-    }
-
-    window.forceReloadAllImages = function () {
-      renderAll();
-    };
-
-    window.handleImgLoad = function (imgEl) {
-      const parent = imgEl.parentElement;
-      if (parent) parent.classList.remove("img-skeleton");
-    };
-
-    window.handleImgError = function (imgEl, fallbackListEncoded, encodedTitle) {
-      let list = [];
-      try {
-        list = JSON.parse(decodeURIComponent(fallbackListEncoded || "[]"));
-      } catch (e) {}
-
-      const idx = Number(imgEl.dataset.fbIdx || "0");
-      const stage = Number(imgEl.dataset.stage || "0");
-      const currentRaw = list[idx] || "";
-
-      // المرحلة 0: جرّب البروكسي السريع للصورة الحالية
-      if (stage === 0 && currentRaw) {
-        imgEl.dataset.stage = "1";
-        imgEl.src = toProxyUrl(currentRaw);
-        return;
-      }
-
-      // المرحلة 1: جرّب الصورة اللي بعدها في قائمة المنتج مباشرة
-      if (idx + 1 < list.length) {
-        imgEl.dataset.fbIdx = String(idx + 1);
-        imgEl.dataset.stage = "0";
-        imgEl.src = list[idx + 1];
-        return;
-      }
-
-      const title = decodeURIComponent(encodedTitle || "ALASLI");
-      const parent = imgEl.parentElement;
-      if (parent) {
-        parent.classList.remove("img-skeleton");
-        parent.innerHTML = `
-          <div class="w-full h-full flex flex-col items-center justify-center p-3 text-center bg-gradient-to-b from-charcoal-800 to-charcoal-950">
-            <i class="fa-solid fa-gem text-gold-400/75 text-xl mb-2"></i>
-            <span class="text-[11px] font-bold text-gold-300 leading-snug line-clamp-3">${escapeHtml(title)}</span>
-          </div>
-        `;
-      }
-    };
-
-    function renderProductImage(src, alt, imgsArray, extraClass = "w-full h-full object-cover") {
-      const list = imgsArray && imgsArray.length ? imgsArray : (src ? [src] : []);
-      const safeImgs = encodeURIComponent(JSON.stringify(list));
-      const safeTitle = encodeURIComponent(alt || "ALASLI");
-      const initialSrc = src || list[0] || "";
-
-      if (!initialSrc) {
-        return `
-          <div class="w-full h-full flex flex-col items-center justify-center p-3 text-center bg-gradient-to-b from-charcoal-800 to-charcoal-950">
-            <i class="fa-solid fa-gem text-gold-400/75 text-xl mb-2"></i>
-            <span class="text-[11px] font-bold text-gold-300 leading-snug line-clamp-3">${escapeHtml(alt || "ALASLI")}</span>
-          </div>
-        `;
-      }
-
-      return `
-        <img
-          data-queued-src="${escapeAttr(initialSrc)}"
-          alt="${escapeAttr(alt)}"
-          data-fb-idx="0"
-          data-stage="0"
-          referrerpolicy="no-referrer"
-          onload="window.handleImgLoad(this)"
-          onerror="window.handleImgError(this, '${safeImgs}', '${safeTitle}')"
-          class="${extraClass}"
-        />
-      `;
-    }
-
     function getItemQty(id) {
       const found = cart.find((x) => x.id === id);
       return found ? found.qty : 0;
@@ -965,13 +832,12 @@
       const widthClass = isHorizontal ? "w-[70%] sm:w-60 shrink-0 snap-start" : "";
       const discount = p.discount ?? 20;
       const computedOld = p.oldPrice || (discount > 0 ? Math.round(p.price / (1 - discount / 100)) : null);
-      const imgs = p.images && p.images.length ? p.images : (p.img ? [p.img] : []);
-      const coverImg = imgs[0] || "";
+      const coverImg = (p.images && p.images[0]) || p.img || "";
 
       return `
         <div onclick="openProductModal(${p.id})" role="button" tabindex="0" class="${widthClass} bg-charcoal-900 border border-white/10 hover:border-gold-500/40 rounded-2xl overflow-hidden flex flex-col transition cursor-pointer">
-          <div class="relative aspect-[4/5] bg-charcoal-800 img-skeleton overflow-hidden">
-            ${renderProductImage(coverImg, p.name, imgs, "w-full h-full object-cover")}
+          <div class="relative aspect-[4/5] bg-charcoal-800 overflow-hidden">
+            ${coverImg ? `<img src="${coverImg}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-zinc-600 text-xs">بدون صورة</div>`}
             <span class="absolute top-2.5 right-2.5 bg-charcoal-950/85 border border-gold-500/30 text-gold-300 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
               ${CAT_AR[p.category] || p.category}
             </span>
@@ -1021,34 +887,13 @@
       grid.innerHTML = filtered.length
         ? filtered.map((p) => cardTemplate(p, false)).join("")
         : `<p class="col-span-full text-center text-sm text-zinc-400 py-8">القسم جاهز — ابعت منتجاتك وهنضيفها هنا.</p>`;
-
-      startQueuedImageLoader();
     }
-
-    window.selectModalThumb = function (src, thumbEl) {
-      const mainImg = document.getElementById("modalMainImg");
-      if (mainImg) {
-        mainImg.src = src;
-        mainImg.dataset.fbIdx = "0";
-        mainImg.dataset.stage = "0";
-      }
-      document.querySelectorAll(".modal-thumb-btn").forEach((b) => {
-        b.classList.remove("border-gold-400");
-        b.classList.add("border-white/15");
-      });
-      if (thumbEl) {
-        thumbEl.classList.remove("border-white/15");
-        thumbEl.classList.add("border-gold-400");
-      }
-    };
 
     window.openProductModal = function (id) {
       const p = products.find((x) => x.id === id);
       if (!p) return;
 
       const imgs = p.images && p.images.length ? p.images : (p.img ? [p.img] : []);
-      const safeImgs = encodeURIComponent(JSON.stringify(imgs));
-      const safeTitle = encodeURIComponent(p.name);
       const discount = p.discount ?? 20;
       const computedOld = p.oldPrice || (discount > 0 ? Math.round(p.price / (1 - discount / 100)) : null);
       const savedAmount = computedOld ? computedOld - p.price : 0;
@@ -1066,12 +911,12 @@
           ${imgs.length ? `
             <div class="space-y-2">
               <div class="aspect-[4/3] w-full rounded-xl overflow-hidden bg-charcoal-950 border border-white/10">
-                <img id="modalMainImg" src="${escapeAttr(imgs[0])}" alt="${escapeAttr(p.name)}" data-fb-idx="0" data-stage="0" referrerpolicy="no-referrer" onerror="window.handleImgError(this, '${safeImgs}', '${safeTitle}')" class="w-full h-full object-cover" />
+                <img id="modalMainImg" src="${imgs[0]}" alt="${p.name}" class="w-full h-full object-cover" />
               </div>
               <div class="grid grid-cols-3 sm:grid-cols-4 gap-2">
                 ${imgs.map((src, idx) => `
-                  <button type="button" onclick="window.selectModalThumb('${escapeAttr(src)}', this)" class="modal-thumb-btn aspect-[4/3] rounded-lg overflow-hidden border ${idx === 0 ? "border-gold-400" : "border-white/15"} hover:border-gold-400 bg-charcoal-950 transition">
-                    <img src="${escapeAttr(src)}" alt="${escapeAttr(p.name)} ${idx + 1}" data-fb-idx="${idx}" data-stage="0" referrerpolicy="no-referrer" onerror="window.handleImgError(this, '${safeImgs}', '${safeTitle}')" class="w-full h-full object-cover" />
+                  <button type="button" onclick="document.getElementById('modalMainImg').src='${src}'" class="aspect-[4/3] rounded-lg overflow-hidden border border-white/15 hover:border-gold-400 bg-charcoal-950 transition">
+                    <img src="${src}" alt="${p.name} ${idx + 1}" class="w-full h-full object-cover" />
                   </button>
                 `).join("")}
               </div>
@@ -1301,7 +1146,7 @@
       renderAll();
     });
 
-    // Instagram Slider
+    // Instagram Slider — حط صور/ريلز حسابك (@alasli_eg1) هنا لما تحب
     (function () {
       const IG_ITEMS = [
         {
@@ -1337,7 +1182,7 @@
         } else {
           contentEl.innerHTML = `
             <a href="${item.link || "https://www.instagram.com/alasli_eg1/"}" target="_blank" rel="noopener" class="w-full h-full block">
-              <img src="${item.img}" alt="ALASLI Post" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+              <img src="${item.img}" alt="ALASLI Post" class="w-full h-full object-cover" />
             </a>
           `;
         }
