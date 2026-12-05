@@ -66,7 +66,6 @@
       color: #050505;
     }
 
-    /* شريط علوي متصل ورا بعضه بدون وقفة أو رجوع */
     @keyframes seamlessMarquee {
       0% { transform: translateX(0%); }
       100% { transform: translateX(-50%); }
@@ -84,7 +83,6 @@
       will-change: transform;
     }
 
-    /* حركة النقطة الذهبية -> أحمر -> تطفي وتنور */
     @keyframes heritageDotPulse {
       0%, 100% {
         background-color: #D4AF37;
@@ -108,6 +106,16 @@
       border-radius: 9999px;
       display: inline-block;
       animation: heritageDotPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes shimmerBg {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .img-skeleton {
+      background: linear-gradient(90deg, #121212 25%, #1e1c16 50%, #121212 75%);
+      background-size: 200% 100%;
+      animation: shimmerBg 1.6s infinite linear;
     }
   </style>
 </head>
@@ -201,7 +209,7 @@
   <!-- Collection Section -->
   <section id="collection" class="max-w-6xl mx-auto px-4 py-10">
 
-    <!-- 1. الأكثر طلباً: سحب أفقي من اليمين للشمال -->
+    <!-- 1. الأكثر طلباً -->
     <div class="bg-charcoal-900/90 border border-gold-500/25 rounded-2xl py-5 mb-10">
       <div class="px-4 mb-3 flex items-end justify-between">
         <div>
@@ -815,46 +823,100 @@
         .replace(/>/g, "&gt;");
     }
 
-    window.handleImgError = function (imgEl, fallbackListJson, titleText) {
-      try {
-        const list = JSON.parse(decodeURIComponent(fallbackListJson || "[]"));
-        let idx = Number(imgEl.dataset.fbIdx || "0") + 1;
-        if (idx < list.length) {
-          imgEl.dataset.fbIdx = String(idx);
-          imgEl.src = list[idx];
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    // تحميل ذكي متتابع + إعادة محاولة تلقائية لتفادي Rate Limit السيرفر
+    let imgQueueTimer = null;
+    function startQueuedImageLoader() {
+      if (imgQueueTimer) clearInterval(imgQueueTimer);
+      const pending = Array.from(document.querySelectorAll("img[data-queued-src]"));
+      let i = 0;
+      imgQueueTimer = setInterval(() => {
+        if (i >= pending.length) {
+          clearInterval(imgQueueTimer);
+          imgQueueTimer = null;
           return;
         }
-      } catch (err) {}
+        const el = pending[i++];
+        const src = el.getAttribute("data-queued-src");
+        if (src) {
+          el.removeAttribute("data-queued-src");
+          el.src = src;
+        }
+      }, 120);
+    }
 
+    window.handleImgLoad = function (imgEl) {
+      const parent = imgEl.parentElement;
+      if (parent) parent.classList.remove("img-skeleton");
+    };
+
+    window.handleImgError = function (imgEl, fallbackListEncoded, encodedTitle) {
+      let list = [];
+      try {
+        list = JSON.parse(decodeURIComponent(fallbackListEncoded || "[]"));
+      } catch (e) {}
+
+      const retries = Number(imgEl.dataset.retries || "0");
+      if (retries < 2 && imgEl.src) {
+        imgEl.dataset.retries = String(retries + 1);
+        const baseSrc = imgEl.src.split("?")[0];
+        setTimeout(() => {
+          imgEl.src = baseSrc + "?r=" + (retries + 1);
+        }, 900 * (retries + 1));
+        return;
+      }
+
+      const idx = Number(imgEl.dataset.fbIdx || "0") + 1;
+      if (idx < list.length) {
+        imgEl.dataset.fbIdx = String(idx);
+        imgEl.dataset.retries = "0";
+        imgEl.src = list[idx];
+        return;
+      }
+
+      const title = decodeURIComponent(encodedTitle || "ALASLI");
       const parent = imgEl.parentElement;
       if (parent) {
+        parent.classList.remove("img-skeleton");
         parent.innerHTML = `
           <div class="w-full h-full flex flex-col items-center justify-center p-3 text-center bg-gradient-to-b from-charcoal-800 to-charcoal-950">
-            <i class="fa-solid fa-gem text-gold-400/70 text-xl mb-1.5"></i>
-            <span class="text-[11px] font-bold text-gold-300 leading-snug line-clamp-2">${escapeAttr(titleText || "ALASLI")}</span>
+            <i class="fa-solid fa-gem text-gold-400/75 text-xl mb-2"></i>
+            <span class="text-[11px] font-bold text-gold-300 leading-snug line-clamp-3">${escapeHtml(title)}</span>
           </div>
         `;
       }
     };
 
     function renderProductImage(src, alt, imgsArray, extraClass = "w-full h-full object-cover") {
-      const safeImgs = encodeURIComponent(JSON.stringify(imgsArray && imgsArray.length ? imgsArray : (src ? [src] : [])));
-      const initialSrc = src || (imgsArray && imgsArray[0]) || "";
+      const list = imgsArray && imgsArray.length ? imgsArray : (src ? [src] : []);
+      const safeImgs = encodeURIComponent(JSON.stringify(list));
+      const safeTitle = encodeURIComponent(alt || "ALASLI");
+      const initialSrc = src || list[0] || "";
+
       if (!initialSrc) {
         return `
           <div class="w-full h-full flex flex-col items-center justify-center p-3 text-center bg-gradient-to-b from-charcoal-800 to-charcoal-950">
-            <i class="fa-solid fa-gem text-gold-400/70 text-xl mb-1.5"></i>
-            <span class="text-[11px] font-bold text-gold-300 leading-snug line-clamp-2">${escapeAttr(alt || "ALASLI")}</span>
+            <i class="fa-solid fa-gem text-gold-400/75 text-xl mb-2"></i>
+            <span class="text-[11px] font-bold text-gold-300 leading-snug line-clamp-3">${escapeHtml(alt || "ALASLI")}</span>
           </div>
         `;
       }
+
       return `
         <img
-          src="${escapeAttr(initialSrc)}"
+          data-queued-src="${escapeAttr(initialSrc)}"
           alt="${escapeAttr(alt)}"
           data-fb-idx="0"
+          data-retries="0"
           referrerpolicy="no-referrer"
-          onerror="window.handleImgError(this, '${safeImgs}', '${encodeURIComponent(alt || "ALASLI")}')"
+          onload="window.handleImgLoad(this)"
+          onerror="window.handleImgError(this, '${safeImgs}', '${safeTitle}')"
           class="${extraClass}"
         />
       `;
@@ -892,7 +954,7 @@
 
       return `
         <div onclick="openProductModal(${p.id})" role="button" tabindex="0" class="${widthClass} bg-charcoal-900 border border-white/10 hover:border-gold-500/40 rounded-2xl overflow-hidden flex flex-col transition cursor-pointer">
-          <div class="relative aspect-[4/5] bg-charcoal-800 overflow-hidden">
+          <div class="relative aspect-[4/5] bg-charcoal-800 img-skeleton overflow-hidden">
             ${renderProductImage(coverImg, p.name, imgs, "w-full h-full object-cover")}
             <span class="absolute top-2.5 right-2.5 bg-charcoal-950/85 border border-gold-500/30 text-gold-300 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
               ${CAT_AR[p.category] || p.category}
@@ -943,6 +1005,8 @@
       grid.innerHTML = filtered.length
         ? filtered.map((p) => cardTemplate(p, false)).join("")
         : `<p class="col-span-full text-center text-sm text-zinc-400 py-8">القسم جاهز — ابعت منتجاتك وهنضيفها هنا.</p>`;
+
+      startQueuedImageLoader();
     }
 
     window.selectModalThumb = function (src, thumbEl) {
@@ -950,6 +1014,7 @@
       if (mainImg) {
         mainImg.src = src;
         mainImg.dataset.fbIdx = "0";
+        mainImg.dataset.retries = "0";
       }
       document.querySelectorAll(".modal-thumb-btn").forEach((b) => {
         b.classList.remove("border-gold-400");
@@ -966,6 +1031,8 @@
       if (!p) return;
 
       const imgs = p.images && p.images.length ? p.images : (p.img ? [p.img] : []);
+      const safeImgs = encodeURIComponent(JSON.stringify(imgs));
+      const safeTitle = encodeURIComponent(p.name);
       const discount = p.discount ?? 20;
       const computedOld = p.oldPrice || (discount > 0 ? Math.round(p.price / (1 - discount / 100)) : null);
       const savedAmount = computedOld ? computedOld - p.price : 0;
@@ -983,12 +1050,12 @@
           ${imgs.length ? `
             <div class="space-y-2">
               <div class="aspect-[4/3] w-full rounded-xl overflow-hidden bg-charcoal-950 border border-white/10">
-                <img id="modalMainImg" src="${escapeAttr(imgs[0])}" alt="${escapeAttr(p.name)}" data-fb-idx="0" referrerpolicy="no-referrer" onerror="window.handleImgError(this, '${encodeURIComponent(JSON.stringify(imgs))}', '${encodeURIComponent(p.name)}')" class="w-full h-full object-cover" />
+                <img id="modalMainImg" src="${escapeAttr(imgs[0])}" alt="${escapeAttr(p.name)}" data-fb-idx="0" data-retries="0" referrerpolicy="no-referrer" onerror="window.handleImgError(this, '${safeImgs}', '${safeTitle}')" class="w-full h-full object-cover" />
               </div>
               <div class="grid grid-cols-3 sm:grid-cols-4 gap-2">
                 ${imgs.map((src, idx) => `
                   <button type="button" onclick="window.selectModalThumb('${escapeAttr(src)}', this)" class="modal-thumb-btn aspect-[4/3] rounded-lg overflow-hidden border ${idx === 0 ? "border-gold-400" : "border-white/15"} hover:border-gold-400 bg-charcoal-950 transition">
-                    <img src="${escapeAttr(src)}" alt="${escapeAttr(p.name)} ${idx + 1}" referrerpolicy="no-referrer" onerror="window.handleImgError(this, '${encodeURIComponent(JSON.stringify(imgs))}', '${encodeURIComponent(p.name)}')" class="w-full h-full object-cover" />
+                    <img src="${escapeAttr(src)}" alt="${escapeAttr(p.name)} ${idx + 1}" data-fb-idx="${idx}" data-retries="0" referrerpolicy="no-referrer" onerror="window.handleImgError(this, '${safeImgs}', '${safeTitle}')" class="w-full h-full object-cover" />
                   </button>
                 `).join("")}
               </div>
@@ -1218,7 +1285,7 @@
       renderAll();
     });
 
-    // Instagram Slider — حط صور/ريلز حسابك (@alasli_eg1) هنا لما تحب
+    // Instagram Slider
     (function () {
       const IG_ITEMS = [
         {
