@@ -225,7 +225,7 @@
       <input
         id="searchInput"
         type="text"
-        placeholder="ابحث عن ساعة، محفظة، نظارة، إكسسوار، برفان، أو بوكس هدية..."
+        placeholder="ابحث عن محفظة، ساعة، نظارة، إكسسوار، برفان، أو بوكس هدية..."
         class="w-full bg-charcoal-900 border border-white/10 focus:border-gold-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-500 outline-none"
       />
       <div id="tabsContainer" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
@@ -239,7 +239,7 @@
       </div>
     </div>
 
-    <!-- Vertical Grid -->
+    <!-- Vertical Grid (3x3 على الشاشات الكبيرة و2 أعمدة على الموبايل ويكمل لتحت مع أي منتجات إضافية) -->
     <div id="productsGrid" class="grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-5"></div>
   </section>
 
@@ -401,7 +401,7 @@
     };
 
     let products = [
-      // ==================== Luxury Wallets (9) ====================
+      // ==================== Luxury Wallets (9 منتجات) ====================
       {
         id: 101,
         name: "محفظة رجالي جلد أسود — Tommy Jeans • Classic Black Mirror",
@@ -565,7 +565,7 @@
         giftTag: "Box فاخر • جاهزة للهدايا"
       },
 
-      // ==================== Watches (12) ====================
+      // ==================== Watches (12 منتج) ====================
       {
         id: 201,
         name: "ساعة رجالي ستانلس — Patek Philippe • Nautilus Edition",
@@ -629,7 +629,7 @@
         oldPrice: 793,
         price: 710,
         discount: 10,
-        bestSeller: true,
+        bestSeller: false,
         images: [
           "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/04b9ac4f-855c-4d66-b087-24b36221c31e.jpg",
           "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/ac165504-b8c1-4e64-bd00-f63750aea457.jpg",
@@ -644,7 +644,7 @@
       },
       {
         id: 205,
-        name: "ساعة رجالي ستانلس — Rolex • Roman Dial Edition (05)",
+        name: "ساعة رجالي ستانلس — Rolex • Roman Dial Edition",
         category: "Watches",
         oldPrice: 793,
         price: 710,
@@ -662,7 +662,7 @@
       },
       {
         id: 206,
-        name: "ساعة رجالي ستانلس — Rolex • Roman Dial Edition (06)",
+        name: "ساعة رجالي ستانلس — Rolex • Roman Dial Edition (مجموعة إضافية)",
         category: "Watches",
         oldPrice: 793,
         price: 710,
@@ -770,7 +770,7 @@
         oldPrice: 1170,
         price: 1050,
         discount: 10,
-        bestSeller: true,
+        bestSeller: false,
         images: [
           "https://i.supaimg.com/0bc6b4f0-cccf-4ca5-9820-7bc3742bd522/561a05ed-5851-4a55-b0fe-548ff2385bf8.jpg",
           "https://i.supaimg.com/0bc6b4f0-cccf-4ca5-9820-7bc3742bd522/4c1966bd-1093-49de-bd3e-d9c373737f03.jpg"
@@ -889,11 +889,30 @@
         : `<p class="col-span-full text-center text-sm text-zinc-400 py-8">القسم جاهز — ابعت منتجاتك وهنضيفها هنا.</p>`;
     }
 
+    let modalGalleryImages = [];
+    let modalGalleryIdx = 0;
+
+    window.setModalGallerySlide = function (idx) {
+      if (!modalGalleryImages.length) return;
+      modalGalleryIdx = (idx + modalGalleryImages.length) % modalGalleryImages.length;
+      const mainImg = document.getElementById("modalMainImg");
+      const counter = document.getElementById("modalImgCounter");
+      if (mainImg) mainImg.src = modalGalleryImages[modalGalleryIdx];
+      if (counter) counter.textContent = `${modalGalleryIdx + 1} / ${modalGalleryImages.length}`;
+      document.querySelectorAll(".modal-thumb-btn").forEach((btn, i) => {
+        btn.classList.toggle("border-gold-400", i === modalGalleryIdx);
+        btn.classList.toggle("border-white/15", i !== modalGalleryIdx);
+      });
+    };
+
     window.openProductModal = function (id) {
       const p = products.find((x) => x.id === id);
       if (!p) return;
 
       const imgs = p.images && p.images.length ? p.images : (p.img ? [p.img] : []);
+      modalGalleryImages = imgs;
+      modalGalleryIdx = 0;
+
       const discount = p.discount ?? 20;
       const computedOld = p.oldPrice || (discount > 0 ? Math.round(p.price / (1 - discount / 100)) : null);
       const savedAmount = computedOld ? computedOld - p.price : 0;
@@ -910,12 +929,21 @@
 
           ${imgs.length ? `
             <div class="space-y-2">
-              <div class="aspect-[4/3] w-full rounded-xl overflow-hidden bg-charcoal-950 border border-white/10">
+              <div class="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-charcoal-950 border border-white/10">
                 <img id="modalMainImg" src="${imgs[0]}" alt="${p.name}" class="w-full h-full object-cover" />
+                ${imgs.length > 1 ? `
+                  <span id="modalImgCounter" dir="ltr" class="absolute bottom-2.5 right-2.5 bg-charcoal-950/85 text-gold-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-gold-500/25">1 / ${imgs.length}</span>
+                  <button type="button" onclick="setModalGallerySlide(modalGalleryIdx + 1)" aria-label="الصورة التالية" class="absolute top-1/2 -translate-y-1/2 right-2 w-8 h-8 rounded-full bg-charcoal-950/80 hover:bg-charcoal-950 text-white flex items-center justify-center border border-white/15">
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                  </button>
+                  <button type="button" onclick="setModalGallerySlide(modalGalleryIdx - 1)" aria-label="الصورة السابقة" class="absolute top-1/2 -translate-y-1/2 left-2 w-8 h-8 rounded-full bg-charcoal-950/80 hover:bg-charcoal-950 text-white flex items-center justify-center border border-white/15">
+                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                  </button>
+                ` : ""}
               </div>
               <div class="grid grid-cols-3 sm:grid-cols-4 gap-2">
                 ${imgs.map((src, idx) => `
-                  <button type="button" onclick="document.getElementById('modalMainImg').src='${src}'" class="aspect-[4/3] rounded-lg overflow-hidden border border-white/15 hover:border-gold-400 bg-charcoal-950 transition">
+                  <button type="button" onclick="setModalGallerySlide(${idx})" class="modal-thumb-btn aspect-[4/3] rounded-lg overflow-hidden border ${idx === 0 ? "border-gold-400" : "border-white/15"} hover:border-gold-400 bg-charcoal-950 transition">
                     <img src="${src}" alt="${p.name} ${idx + 1}" class="w-full h-full object-cover" />
                   </button>
                 `).join("")}
