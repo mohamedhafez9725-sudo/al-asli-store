@@ -66,7 +66,6 @@
       color: #050505;
     }
 
-    /* شريط علوي متصل ورا بعضه بدون وقفة أو رجوع */
     @keyframes seamlessMarquee {
       0% { transform: translateX(0%); }
       100% { transform: translateX(-50%); }
@@ -84,7 +83,6 @@
       will-change: transform;
     }
 
-    /* حركة النقطة الذهبية -> أحمر -> تطفي وتنور */
     @keyframes heritageDotPulse {
       0%, 100% {
         background-color: #D4AF37;
@@ -168,8 +166,11 @@
       </div>
       <nav class="flex flex-col gap-4 text-sm tracking-wider uppercase font-medium">
         <a href="#collection" data-cat="Luxury Wallets" class="drawer-link hover:text-gold-400 transition">LUXURY WALLETS / محافظ فاخرة</a>
-        <a href="#collection" class="drawer-link hover:text-gold-400 transition">WATCHES, SUNGLASSES, ACCESSORIES & PERFUMES</a>
-        <a href="#collection" data-cat="Gift Boxes" class="drawer-link hover:text-gold-400 transition">GIFT BOXES / هدايا</a>
+        <a href="#collection" data-cat="Watches" class="drawer-link hover:text-gold-400 transition">WATCHES / الساعات</a>
+        <a href="#collection" data-cat="Sunglasses" class="drawer-link hover:text-gold-400 transition">SUNGLASSES / النظارات</a>
+        <a href="#collection" data-cat="Accessories" class="drawer-link hover:text-gold-400 transition">ACCESSORIES / الإكسسوارات</a>
+        <a href="#collection" data-cat="Perfumes" class="drawer-link hover:text-gold-400 transition">PERFUMES / البرفانات</a>
+        <a href="#collection" data-cat="Gift Boxes" class="drawer-link hover:text-gold-400 transition">GIFT BOXES / بوكسات الهدايا</a>
         <a href="#instagram" class="drawer-link hover:text-gold-400 transition">INSTAGRAM GALLERY (@alasli_eg1)</a>
         <a href="#about" class="drawer-link hover:text-gold-400 transition">ABOUT US</a>
         <button id="openAdminBtn" class="text-right text-gold-400 hover:text-gold-300 transition uppercase pt-2 border-t border-white/10">
@@ -200,7 +201,7 @@
   <!-- Collection Section -->
   <section id="collection" class="max-w-6xl mx-auto px-4 py-10">
 
-    <!-- 1. الأكثر طلباً: سحب أفقي من اليمين للشمال -->
+    <!-- 1. الأكثر طلباً -->
     <div class="bg-charcoal-900/90 border border-gold-500/25 rounded-2xl py-5 mb-10">
       <div class="px-4 mb-3 flex items-end justify-between">
         <div>
@@ -213,7 +214,7 @@
       <div id="bestSellersRow" dir="rtl" class="flex gap-3.5 overflow-x-auto no-scrollbar px-4 snap-x snap-mandatory"></div>
     </div>
 
-    <!-- 2. الشبكة الرأسية والأقسام الجديدة -->
+    <!-- 2. الكتالوج والأقسام -->
     <div class="mb-5">
       <p class="text-[11px] tracking-[0.2em] uppercase text-gold-400 font-semibold">CURATED CATALOG</p>
       <h2 class="font-serif text-3xl font-bold text-white">The Luxury Collection</h2>
@@ -238,7 +239,7 @@
       </div>
     </div>
 
-    <!-- Vertical Grid (3x3 على الشاشات الكبيرة و2 أعمدة على الموبايل ويكمل لتحت مع أي منتجات إضافية) -->
+    <!-- Vertical Grid -->
     <div id="productsGrid" class="grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-5"></div>
   </section>
 
@@ -309,12 +310,11 @@
           At ALASLI (الأصلي), we represent curated gifting and refined everyday style in Egypt across watches, sunglasses, accessories, and fragrances. Every piece is selected and prepared for presentation with precision.
         </p>
       </div>
-      <div class="rounded-xl overflow-hidden border border-gold-500/20 aspect-[16/10] bg-charcoal-950">
-        <img
-          src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80"
-          alt="ALASLI Luxury Presentation"
-          class="w-full h-full object-cover grayscale contrast-110"
-        />
+      <div class="rounded-xl overflow-hidden border border-gold-500/20 aspect-[16/10] bg-charcoal-950 flex items-center justify-center">
+        <div class="text-center px-4">
+          <span class="font-serif text-2xl tracking-[0.22em] font-bold gold-gradient-text block">ALASLI</span>
+          <span class="font-arabic text-sm text-zinc-400">الأصلي • Luxury Gifting</span>
+        </div>
       </div>
     </div>
   </section>
@@ -372,7 +372,7 @@
           <input id="pOldPrice" type="number" min="1" placeholder="السعر القديم (اختياري)" class="w-full bg-charcoal-950 border border-white/10 rounded-lg px-3 py-2 text-white" />
           <input id="pPrice" type="number" required min="1" placeholder="السعر الجديد (ج.م)" class="w-full bg-charcoal-950 border border-white/10 rounded-lg px-3 py-2 text-white" />
         </div>
-        <input id="pImg" type="url" placeholder="رابط الصورة" class="w-full bg-charcoal-950 border border-white/10 rounded-lg px-3 py-2 text-white" />
+        <input id="pImg" type="url" placeholder="رابط الصورة المباشر" class="w-full bg-charcoal-950 border border-white/10 rounded-lg px-3 py-2 text-white" />
         <textarea id="pMaterial" rows="2" placeholder="الخامة والتفاصيل (اختياري)" class="w-full bg-charcoal-950 border border-white/10 rounded-lg px-3 py-2 text-white"></textarea>
         <textarea id="pGift" rows="2" placeholder="الهدايا والتغليف (اختياري)" class="w-full bg-charcoal-950 border border-white/10 rounded-lg px-3 py-2 text-white"></textarea>
         <label class="flex items-center gap-2 text-xs text-zinc-300">
@@ -399,174 +399,48 @@
       "Gift Boxes": "بوكسات الهدايا"
     };
 
-    let products = [
-      {
-        id: 101,
-        name: "محفظة رجالي جلد أسود — Tommy Jeans • Classic Black Mirror",
-        category: "Luxury Wallets",
-        oldPrice: 525,
-        price: 470,
-        discount: 10,
-        bestSeller: true,
-        images: [
-          "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/a3b0a9e3-0fa1-4bbb-99c5-6091db310b43.jpg",
-          "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/8d069669-87f9-4ac7-bace-48d8608eb974.jpg",
-          "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/d755e1bc-c64a-42fb-ba6e-1781249df490.jpg"
-        ],
-        img: "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/a3b0a9e3-0fa1-4bbb-99c5-6091db310b43.jpg",
-        materialDetails: "جلد ناعم بتقفيل نظيف وشعار محفور بارز، تصميم Slim وعملي ومناسب للـ Daily Use",
-        giftPackaging: "تيجي بالـ Box والكارت، اختيار أنيق ومناسب كـ Gift فخمة",
-        giftTag: "Box + كارت • جاهزة للهدايا"
-      },
-      {
-        id: 102,
-        name: "محفظة رجالي جلد أسود مضفّر — Montblanc • Woven Black Mirror",
-        category: "Luxury Wallets",
-        oldPrice: 525,
-        price: 470,
-        discount: 10,
-        bestSeller: true,
-        images: [
-          "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/74f218bf-27cf-4697-bfb3-85a6eeb5e202.jpg",
-          "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/c392a66d-e63e-47f9-8411-13b373eda819.jpg",
-          "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/efdc7021-637a-4c6b-9cf5-e4af22b93ab2.jpg"
-        ],
-        img: "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/74f218bf-27cf-4697-bfb3-85a6eeb5e202.jpg",
-        materialDetails: "جلد فاخر بنقشة Woven أنيقة وشعار Montblanc المعدني، تقسيمة داخلية عملية للكروت ومناسبة للـ Daily Use",
-        giftPackaging: "تيجي بالـ Box الفخم بتاعها، اختيار شيك ومناسب كـ Gift راقية",
-        giftTag: "Box فاخر • جاهزة للهدايا"
-      },
-      {
-        id: 103,
-        name: "محفظة رجالي جلد أسود — Giorgio Armani • Woven Black Mirror",
-        category: "Luxury Wallets",
-        oldPrice: 525,
-        price: 470,
-        discount: 10,
-        bestSeller: false,
-        images: [
-          "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/4ae6d84a-c2c7-4eb3-8424-c8a20ea3723c.jpg",
-          "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/6622e0fb-ead8-4829-a919-06571d452b57.jpg",
-          "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/f0adcae1-2f23-4fa0-b513-80296368183f.jpg"
-        ],
-        img: "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/4ae6d84a-c2c7-4eb3-8424-c8a20ea3723c.jpg",
-        materialDetails: "جلد فاخر بتصميم يجمع بين النقشة المضفّرة والجلد السادة مع شعار Giorgio Armani المعدني، وتقسيمة داخلية منظمة للكروت مناسبة للـ Daily Use",
-        giftPackaging: "تيجي بالـ Box الفخم بتاعها، اختيار شيك وجاهز كـ Gift مميزة",
-        giftTag: "Box فاخر • جاهزة للهدايا"
-      },
-      {
-        id: 104,
-        name: "محفظة رجالي جلد أحمر — Cartier • Signature Red Mirror",
-        category: "Luxury Wallets",
-        oldPrice: 525,
-        price: 470,
-        discount: 10,
-        bestSeller: true,
-        images: [
-          "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/aaa66a6d-6b1f-4d81-8123-70572d631332.jpg",
-          "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/e507b599-a800-4897-b4de-9135c7391f07.jpg",
-          "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/dcf389ab-1bfb-44f4-b57d-00eebef52eb6.jpg"
-        ],
-        img: "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/aaa66a6d-6b1f-4d81-8123-70572d631332.jpg",
-        materialDetails: "جلد فاخر بلون Red جريء وشعار Cartier محفور بارز مع زاوية معدنية شيك، وتقسيمة داخلية منظمة للكروت والهوية مناسبة للـ Daily Use",
-        giftPackaging: "تيجي بالـ Box الفخم بتاعها، اختيار مميز ومختلف كـ Gift راقية",
-        giftTag: "Box فاخر • جاهزة للهدايا"
-      },
-      {
-        id: 105,
-        name: "محفظة رجالي جلد أسود — Louis Vuitton • Textured Black Mirror",
-        category: "Luxury Wallets",
-        oldPrice: 525,
-        price: 470,
-        discount: 10,
-        bestSeller: false,
-        images: [
-          "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/a923489f-9f37-45af-b6f4-772c32ecd7ca.jpg",
-          "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/d1b8e915-4da0-4697-af3b-2c82073a295a.jpg",
-          "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/96a5cd70-9abc-4099-8f15-16740ede7d23.jpg"
-        ],
-        img: "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/a923489f-9f37-45af-b6f4-772c32ecd7ca.jpg",
-        materialDetails: "جلد فاخر بملمس منقوش أنيق وشعار LV المعدني، تقسيمة داخلية منظمة للكروت ومناسبة للـ Daily Use",
-        giftPackaging: "تيجي بالـ Box الفخم بتاعها، اختيار شيك وجاهز كـ Gift راقية",
-        giftTag: "Box فاخر • جاهزة للهدايا"
-      },
-      {
-        id: 106,
-        name: "محفظة رجالي جلد أسود لامع — BMW • Glossy Black Mirror",
-        category: "Luxury Wallets",
-        oldPrice: 525,
-        price: 470,
-        discount: 10,
-        bestSeller: false,
-        images: [
-          "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/95220624-c142-47a8-b2c0-835db4657763.jpg",
-          "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/d0aeed23-fae3-4c70-bdee-6911b88de4e7.jpg",
-          "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/68f96fa0-b06d-4ffa-bba1-6861ee77eabf.jpg"
-        ],
-        img: "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/95220624-c142-47a8-b2c0-835db4657763.jpg",
-        materialDetails: "جلد ناعم بملمس Glossy أنيق وشعار BMW المعدني، تقسيمة داخلية منظمة للكروت ومناسبة للـ Daily Use",
-        giftPackaging: "تيجي بالـ Box الفخم بتاعها، اختيار شيك وجاهز كـ Gift مميزة",
-        giftTag: "Box فاخر • جاهزة للهدايا"
-      },
-      {
-        id: 107,
-        name: "محفظة رجالي جلد بني لامع — Rolex • Glossy Brown Mirror",
-        category: "Luxury Wallets",
-        oldPrice: 525,
-        price: 470,
-        discount: 10,
-        bestSeller: false,
-        images: [
-          "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/7b062efd-cf6d-45e9-aafd-9decbd5139cd.jpg",
-          "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/1480d73e-bd57-42f6-950c-2b5656803e36.jpg",
-          "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/203d2d8f-b55c-4c9b-88c7-cea15cb55e9f.jpg"
-        ],
-        img: "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/7b062efd-cf6d-45e9-aafd-9decbd5139cd.jpg",
-        materialDetails: "جلد ناعم بملمس Glossy أنيق وشعار Rolex المعدني، تقسيمة داخلية منظمة للكروت ومناسبة للـ Daily Use",
-        giftPackaging: "تيجي بالـ Box الفخم بتاعها، اختيار شيك وجاهز كـ Gift راقية",
-        giftTag: "Box فاخر • جاهزة للهدايا"
-      },
-      {
-        id: 108,
-        name: "محفظة رجالي جلد أسود بنقشة زرقاء — Louis Vuitton • Monogram Blue Mirror",
-        category: "Luxury Wallets",
-        oldPrice: 525,
-        price: 470,
-        discount: 10,
-        bestSeller: true,
-        images: [
-          "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/d94cf2b7-57b5-4a99-88ab-8b1179d5cfe5.jpg",
-          "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/6dbbbaa1-89c6-40ed-856f-4e5bc3015100.jpg",
-          "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/49dfdc1e-e4d9-4e0f-9c5f-5017490ef2c7.jpg"
-        ],
-        img: "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/d94cf2b7-57b5-4a99-88ab-8b1179d5cfe5.jpg",
-        materialDetails: "جلد فاخر بنقشة LV Monogram باللون الأزرق وشعار بارز، تقسيمة داخلية منظمة للكروت والهوية ومناسبة للـ Daily Use",
-        giftPackaging: "تيجي بالـ Box الفخم بتاعها، اختيار عصري ومميز كـ Gift شيك",
-        giftTag: "Box فاخر • جاهزة للهدايا"
-      },
-      {
-        id: 109,
-        name: "محفظة رجالي جلد أسود — Calvin Klein • Embossed Black Mirror",
-        category: "Luxury Wallets",
-        oldPrice: 525,
-        price: 470,
-        discount: 10,
-        bestSeller: false,
-        images: [
-          "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/e858bfc7-e9be-4e56-a431-c26e262b08a3.jpg",
-          "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/6ad9784c-f688-4479-b295-7f6897598dd2.jpg",
-          "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/d1e3d990-6aa1-43b5-9c76-20b7b7d5acc0.jpg"
-        ],
-        img: "https://i.supaimg.com/f9b0e5ef-7508-4fde-b619-109bcc8438e4/e858bfc7-e9be-4e56-a431-c26e262b08a3.jpg",
-        materialDetails: "جلد ناعم بلون Black أنيق مع شعار CK محفور بارز، تقسيمة داخلية عملية للكروت ومناسبة للـ Daily Use",
-        giftPackaging: "تيجي بالـ Box الفخم بتاعها، اختيار شيك ومناسب كـ Gift راقية",
-        giftTag: "Box فاخر • جاهزة للهدايا"
-      }
-    ];
+    // فاضي وجاهز للإضافة من Admin Panel أو يدويًا حسب رغبتك
+    let products = [];
 
     let selectedCat = "All";
     let searchText = "";
     let cart = [];
+
+    window.handleImgFallback = function (imgEl, encodedFallbacks) {
+      let list = [];
+      try {
+        list = JSON.parse(decodeURIComponent(encodedFallbacks));
+      } catch (_) {
+        list = [];
+      }
+      const currentAttempt = Number(imgEl.dataset.attempt || "0");
+      if (currentAttempt < list.length) {
+        imgEl.dataset.attempt = String(currentAttempt + 1);
+        imgEl.src = list[currentAttempt];
+        return;
+      }
+      imgEl.onerror = null;
+      imgEl.style.display = "none";
+      if (imgEl.nextElementSibling) {
+        imgEl.nextElementSibling.classList.remove("hidden");
+        imgEl.nextElementSibling.classList.add("flex");
+      }
+    };
+
+    function renderProductImageMarkup(sources, altText, imgClass = "w-full h-full object-cover", extraAttrs = "") {
+      const cleanSources = (sources || []).filter(Boolean);
+      const first = cleanSources[0] || "";
+      const restEncoded = encodeURIComponent(JSON.stringify(cleanSources.slice(1)));
+      return `
+        <div class="relative w-full h-full flex items-center justify-center bg-charcoal-800">
+          ${first ? `<img src="${first}" alt="${altText}" ${extraAttrs} referrerpolicy="no-referrer" onerror="handleImgFallback(this, '${restEncoded}')" class="${imgClass}" />` : ""}
+          <div class="${first ? "hidden" : "flex"} w-full h-full flex-col items-center justify-center gap-1.5 text-zinc-500 p-2 text-center select-none">
+            <span class="font-serif text-xs tracking-widest text-gold-400/80 font-bold">ALASLI</span>
+            <span class="text-[10px] text-zinc-400">الأصلي</span>
+          </div>
+        </div>
+      `;
+    }
 
     function getItemQty(id) {
       const found = cart.find((x) => x.id === id);
@@ -595,17 +469,17 @@
       const widthClass = isHorizontal ? "w-[70%] sm:w-60 shrink-0 snap-start" : "";
       const discount = p.discount ?? 20;
       const computedOld = p.oldPrice || (discount > 0 ? Math.round(p.price / (1 - discount / 100)) : null);
-      const coverImg = (p.images && p.images[0]) || p.img || "";
+      const allImgs = p.images && p.images.length ? p.images : (p.img ? [p.img] : []);
 
       return `
         <div onclick="openProductModal(${p.id})" role="button" tabindex="0" class="${widthClass} bg-charcoal-900 border border-white/10 hover:border-gold-500/40 rounded-2xl overflow-hidden flex flex-col transition cursor-pointer">
           <div class="relative aspect-[4/5] bg-charcoal-800 overflow-hidden">
-            ${coverImg ? `<img src="${coverImg}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-zinc-600 text-xs">بدون صورة</div>`}
-            <span class="absolute top-2.5 right-2.5 bg-charcoal-950/85 border border-gold-500/30 text-gold-300 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
+            ${renderProductImageMarkup(allImgs, p.name, "w-full h-full object-cover")}
+            <span class="absolute top-2.5 right-2.5 bg-charcoal-950/85 border border-gold-500/30 text-gold-300 text-[11px] font-semibold px-2.5 py-0.5 rounded-full z-10">
               ${CAT_AR[p.category] || p.category}
             </span>
             ${discount > 0 ? `
-              <span class="absolute top-2.5 left-2.5 bg-red-600/95 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow">
+              <span class="absolute top-2.5 left-2.5 bg-red-600/95 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow z-10">
                 خصم ${discount}%
               </span>
             ` : ""}
@@ -632,7 +506,7 @@
       const bestItems = products.filter((p) => p.bestSeller);
       bestRow.innerHTML = bestItems.length
         ? bestItems.map((p) => cardTemplate(p, true)).join("")
-        : `<p class="px-4 text-xs text-zinc-400">شريط الأكثر طلباً جاهز — أضف منتجاتك هنا.</p>`;
+        : `<p class="px-4 text-xs text-zinc-400">شريط الأكثر طلباً جاهز — أضف منتجاتك هنا من لوحة الإدارة أو الكود.</p>`;
 
       const grid = document.getElementById("productsGrid");
       const filtered = products.filter((p) => {
@@ -649,14 +523,41 @@
 
       grid.innerHTML = filtered.length
         ? filtered.map((p) => cardTemplate(p, false)).join("")
-        : `<p class="col-span-full text-center text-sm text-zinc-400 py-8">القسم جاهز — ابعت منتجاتك وهنضيفها هنا.</p>`;
+        : `<p class="col-span-full text-center text-sm text-zinc-400 py-8">المتجر فاضي حاليًا — افتح Admin Panel لإضافة منتجاتك الجديدة.</p>`;
     }
+
+    let modalGalleryImages = [];
+    let modalGalleryIdx = 0;
+
+    window.setModalGallerySlide = function (idx) {
+      if (!modalGalleryImages.length) return;
+      modalGalleryIdx = (idx + modalGalleryImages.length) % modalGalleryImages.length;
+      const mainImg = document.getElementById("modalMainImg");
+      const counter = document.getElementById("modalImgCounter");
+      if (mainImg) {
+        mainImg.dataset.attempt = "0";
+        mainImg.style.display = "block";
+        if (mainImg.nextElementSibling) {
+          mainImg.nextElementSibling.classList.add("hidden");
+          mainImg.nextElementSibling.classList.remove("flex");
+        }
+        mainImg.src = modalGalleryImages[modalGalleryIdx];
+      }
+      if (counter) counter.textContent = `${modalGalleryIdx + 1} / ${modalGalleryImages.length}`;
+      document.querySelectorAll(".modal-thumb-btn").forEach((btn, i) => {
+        btn.classList.toggle("border-gold-400", i === modalGalleryIdx);
+        btn.classList.toggle("border-white/15", i !== modalGalleryIdx);
+      });
+    };
 
     window.openProductModal = function (id) {
       const p = products.find((x) => x.id === id);
       if (!p) return;
 
       const imgs = p.images && p.images.length ? p.images : (p.img ? [p.img] : []);
+      modalGalleryImages = imgs;
+      modalGalleryIdx = 0;
+
       const discount = p.discount ?? 20;
       const computedOld = p.oldPrice || (discount > 0 ? Math.round(p.price / (1 - discount / 100)) : null);
       const savedAmount = computedOld ? computedOld - p.price : 0;
@@ -673,13 +574,22 @@
 
           ${imgs.length ? `
             <div class="space-y-2">
-              <div class="aspect-[4/3] w-full rounded-xl overflow-hidden bg-charcoal-950 border border-white/10">
-                <img id="modalMainImg" src="${imgs[0]}" alt="${p.name}" class="w-full h-full object-cover" />
+              <div class="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-charcoal-950 border border-white/10">
+                ${renderProductImageMarkup(imgs, p.name, "w-full h-full object-cover", 'id="modalMainImg"')}
+                ${imgs.length > 1 ? `
+                  <span id="modalImgCounter" dir="ltr" class="absolute bottom-2.5 right-2.5 bg-charcoal-950/85 text-gold-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-gold-500/25 z-10">1 / ${imgs.length}</span>
+                  <button type="button" onclick="setModalGallerySlide(modalGalleryIdx + 1)" aria-label="الصورة التالية" class="absolute top-1/2 -translate-y-1/2 right-2 w-8 h-8 rounded-full bg-charcoal-950/80 hover:bg-charcoal-950 text-white flex items-center justify-center border border-white/15 z-10">
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                  </button>
+                  <button type="button" onclick="setModalGallerySlide(modalGalleryIdx - 1)" aria-label="الصورة السابقة" class="absolute top-1/2 -translate-y-1/2 left-2 w-8 h-8 rounded-full bg-charcoal-950/80 hover:bg-charcoal-950 text-white flex items-center justify-center border border-white/15 z-10">
+                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                  </button>
+                ` : ""}
               </div>
-              <div class="grid grid-cols-3 gap-2">
+              <div class="grid grid-cols-3 sm:grid-cols-4 gap-2">
                 ${imgs.map((src, idx) => `
-                  <button type="button" onclick="document.getElementById('modalMainImg').src='${src}'" class="aspect-[4/3] rounded-lg overflow-hidden border border-white/15 hover:border-gold-400 bg-charcoal-950 transition">
-                    <img src="${src}" alt="${p.name} ${idx + 1}" class="w-full h-full object-cover" />
+                  <button type="button" onclick="setModalGallerySlide(${idx})" class="modal-thumb-btn aspect-[4/3] rounded-lg overflow-hidden border ${idx === 0 ? "border-gold-400" : "border-white/15"} hover:border-gold-400 bg-charcoal-950 transition">
+                    ${renderProductImageMarkup([src], `${p.name} ${idx + 1}`, "w-full h-full object-cover")}
                   </button>
                 `).join("")}
               </div>
@@ -909,7 +819,6 @@
       renderAll();
     });
 
-    // Instagram Slider — حط صور/ريلز حسابك (@alasli_eg1) هنا لما تحب
     (function () {
       const IG_ITEMS = [
         {
